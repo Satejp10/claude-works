@@ -1,10 +1,10 @@
 # claude-works → satejp10 profile mirror — setup & change log
 
-_Last updated: 2026-11-16 — the sync is **live**; setup in §3 is done, not pending.
+_Last updated: 2026-12-01 — the sync is **live**; setup in §3 is done, not pending.
 Analytics (§10) is committed but **not yet deployed** — it needs one `wrangler` run.
-The profile badges are hidden until it is (§11). There are now 13 files in `works/`
-and the hostname lives in 16 places (§16); `analytics/HANDOFF.md` is the checklist.
-The gallery lists 16 works: those 13 plus 3 hosted in their own repos (§13–§16)._
+The profile badges are hidden until it is (§11). There are now 14 files in `works/`
+and the hostname lives in 17 places (§17); `analytics/HANDOFF.md` is the checklist.
+The gallery lists 17 works: those 14 plus 3 hosted in their own repos (§13–§17)._
 
 ---
 
@@ -16,7 +16,7 @@ is always current — you never need to paste more than this one block.
 
 ````text
 CONTEXT: Satej's claude-works repo (github.com/Satejp10/claude-works).
-Current as of 2026-11-16.
+Current as of 2026-12-01.
 
 WHAT IT IS
 A publishing space for visual work made with Claude — infographics, dashboards,
@@ -61,7 +61,7 @@ THREE GOTCHAS
    and a github-camo user-agent. Demographics are collected on the Pages site,
    where real JS runs, and only displayed on the profile.
 
-CURRENT CONTENTS: 16 works — 13 local, plus 3 hosted in their own repos
+CURRENT CONTENTS: 17 works — 14 local, plus 3 hosted in their own repos
 (EDGE, Plot Light Study, Clawdvania).
 ````
 
@@ -497,3 +497,32 @@ The deploy remains the one open task and needs Satej's Cloudflare account.
 - **Data notes.** HTTP Archive's 2025 Almanac has no Media chapter, so the request split
   is from the June 2024 crawl; the page says so. The W3Techs figures add up to more than
   100% because a site can use several formats, so they are drawn as lines, not a pie.
+
+---
+
+## 17. Hungry Tech Giants (1998–2026) added; counts updated — 2026-12-01
+
+- **New local work:** `works/hungry-tech-giants.html` ("Hungry Tech Giants, 1998–2026"),
+  an update of Simply Business's 2014 "Hungry Tech Giants" chart, which stopped in
+  February 2014. It shows 772 deals by Apple, Amazon, Google, Yahoo and Meta from 1998 to
+  November 2026 on one bubble timeline (area = disclosed price, color = kind of business,
+  dashed = not a completed purchase), with an overview strip for moving and zooming (drag,
+  pinch or Ctrl-scroll, double-click, arrow keys), a five-company scorecard, deals per year,
+  and a searchable table that links each deal to a source. It is one self-contained file
+  in the Plainchart style with no libraries; on phones the timeline turns on its side
+  (checked at 360, 390 and 412px). It carries the four `og:` tags, with `og:image`
+  pointing at `assets/thumbnails/hungry-tech-giants.png`, which CI renders after merge,
+  and the visit beacon.
+- **Counts.** There are now **14** files in `works/`, so the Worker hostname appears in
+  **17 places**: the 14 works, the root `README.md`, and the two profile-README badges.
+  The `sed` one-liner in `analytics/README.md` covers the 15 refs in this repo.
+  `CLAUDE.md` and `analytics/README.md` were updated to match. The copy-block now reads
+  17 works: 14 local plus 3 external.
+- **Delivered by pull request** on branch `claude/hungry-tech-giants`. It goes live
+  when merged to `main`, which runs the thumbnail workflow.
+- **Data notes.** Deals up to February 2014 come from the original's tables, plus 31 it
+  missed and a few fixes; later deals come from Wikipedia's acquisition lists, SEC
+  filings, news coverage of EU Digital Markets Act filings and news reports, checked in
+  November 2026. Prices are nominal and as reported; most deals never had one disclosed.
+  A companion version in the original's dark style is a private claude.ai artifact and
+  is not in the gallery.
