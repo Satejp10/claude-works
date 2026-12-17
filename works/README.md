@@ -7,6 +7,7 @@ See the [main index](../README.md#works) for the full list with live-view links.
 
 ## Contents
 
+- `ai-usage-split-2026.html` — "Who uses AI in 2026": a spreadsheet-style page that opens on a 3D city of the Ramp AI Index (share of US businesses paying for Anthropic and OpenAI, quarterly), followed by a workbook on business vs consumer AI spending (Menlo Ventures), what ChatGPT and Claude messages are about, enterprise API spending, the AI tools employees use (LayerX), and sources, Dec 2026.
 - `hungry-tech-giants.html` — "Hungry Tech Giants, 1998–2026": every acquisition by Apple, Amazon, Google, Yahoo and Meta, extending Simply Business's 2014 chart (which stopped in Feb 2014) to Nov 2026 — a zoomable bubble timeline of 772 deals with an overview strip, a five-company scorecard, deals per year, and a searchable table with sources, Dec 2026.
 - `web-media-formats-2026.html` — "What the web is made of: images & video": the web's image and video formats counted three ways (every image request, each page's main image, share of websites using each format), SVG passing JPEG on W3Techs, bits per pixel by format, page weight by content type, and video's small share of pages against its ~75% of mobile traffic, Nov 2026.
 - `android-vs-ios-share.html` — "Android vs iOS market share": new phones sold and web page views for Android and iOS, worldwide, in the US and in India, with an animated iOS share view, quarterly and yearly charts, and a sortable table of every figure, Nov 2026.

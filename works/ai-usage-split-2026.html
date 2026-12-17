@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who uses AI in 2026</title>
+<meta name="description" content="Who uses AI in 2026, businesses or the public? And which AI do businesses pick? Spending, message and adoption data on one page.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Who uses AI in 2026: businesses, people and the labs they pick">
+<meta property="og:description" content="Most AI money comes from businesses, most chatbot messages aren't about work, and which AI leads at work depends on what you count.">
+<meta property="og:url" content="https://satejp10.github.io/claude-works/works/ai-usage-split-2026.html">
+<meta property="og:image" content="https://satejp10.github.io/claude-works/assets/thumbnails/ai-usage-split-2026.png">
+<meta name="claude:search" content="Who uses AI in 2026: a spreadsheet-style infographic. Businesses pay about 82% of AI spending ($176.8B vs about $40B, Menlo Ventures), 67.8% of ChatGPT personal-plan messages aren't about work, Anthropic has 55% of enterprise API spending (Menlo Ventures, an Anthropic investor); on Ramp, 45.6% of US businesses paid for Anthropic and 40.6% for OpenAI in Nov 2026, with the two shares crossing in May 2026; employees mostly use ChatGPT and Microsoft 365 Copilot (LayerX). The page opens on a 3D spreadsheet city of the Ramp numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: findings laid out as a workbook; each sheet states its finding, every number has a source cell.
+   IDEA: the page is a spreadsheet lying on a desk: formula bar, row numbers, gridlines, chart objects, sheet tabs;
+         on computers it opens on the Ramp sheet stood up as a 3D city: each cell a building as tall as its value.
+   PICTURE: blue rows = businesses/work, orange rows = the public, green = the headline number; each lab keeps one colour.
+   COLOUR+TYPE: white sheet on a slate desk, one blue selection colour; Inter for cells, IBM Plex Sans Condensed for numbers.
+   LAYOUT: one 1040px workbook; phones keep a 16px gutter and get the flat sheet only. */
+:root{
+  --bg:#3c4a4c;--paper:#fff;--ink:#1b2333;--lede:#3b4357;--muted:#5d677c;--line:#d5dae4;--chrome:#eef0f5;--chrome2:#e2e6ee;--edge:#b9c1d0;
+  --sel:#2b5cff;--selbg:#edf2ff;--hd:#d6e0ff;
+  --inc:#edf2ff;--incT:#c5d5ff;--cost:#fff2e3;--costT:#ffd6a8;--gain:#c4eed6;
+  --biz:#2B5CFF;--pub:#E0457B;--ant:#F08A24;--oai:#0F8A5F;--goo:#6FB6F2;--ms:#6A4BD6;--oth:#8A93A3;
+  --cell:'Inter',system-ui,Arial,sans-serif;--num:'IBM Plex Sans Condensed','Arial Narrow',Arial,sans-serif;--mono:var(--num);
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:15px/1.5 var(--cell);font-feature-settings:'cv11','ss01';-webkit-font-smoothing:antialiased;overflow-x:clip}
+:focus-visible{outline:2px solid var(--sel);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.book{max-width:1040px;margin:28px auto 48px;background:var(--paper);border-radius:10px;box-shadow:0 2px 0 rgba(255,255,255,.08) inset,0 30px 70px rgba(10,18,20,.45),0 6px 16px rgba(10,18,20,.25)}
+
+/* window chrome */
+.titlebar{border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;background:var(--chrome2);border-bottom:1px solid var(--edge);font-size:13px;color:var(--lede)}
+.titlebar b{color:var(--ink);font-size:14px}
+.titlebar .file{display:flex;align-items:center;gap:8px}
+.titlebar .file i{width:16px;height:18px;border-radius:2px;background:var(--sel);position:relative;flex:none}
+.titlebar .file i::after{content:"";position:absolute;left:3px;right:3px;top:4px;bottom:4px;background:repeating-linear-gradient(#fff 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 5px);opacity:.8}
+.menus{display:flex;gap:18px;padding:5px 14px;background:var(--chrome);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);overflow:hidden;white-space:nowrap}
+
+/* formula bar: pinned */
+.fxbar{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:76px 34px minmax(0,1fr);background:var(--paper);border-bottom:1px solid var(--edge);font:13px var(--mono)}
+.fxbar>*{padding:7px 10px;border-right:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fxbar .nb{font-weight:600;text-align:center;color:var(--sel)}
+.fxbar .fxl{color:var(--muted);font-style:italic;text-align:center}
+.fxbar output{border-right:0;color:var(--ink)}
+
+/* a sheet = one section */
+.ws{counter-reset:row;scroll-margin-top:40px}
+.colhdr{display:grid;grid-template-columns:40px repeat(6,minmax(0,1fr));background:var(--chrome);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+.colhdr span{padding:3px 0;border-right:1px solid var(--line)}
+.r{display:grid;grid-template-columns:40px minmax(0,1fr);border-bottom:1px solid var(--line);counter-increment:row}
+.r::before{content:counter(row);background:var(--chrome);border-right:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;padding-top:9px}
+.c{padding:9px 14px;position:relative}
+[data-f]{cursor:cell}
+.on{outline:3px solid var(--sel);outline-offset:-3px}
+.on::after{content:"";position:absolute;right:-3px;bottom:-3px;width:8px;height:8px;background:var(--sel);border:1.5px solid #fff;z-index:1}
+.r.lit::before{background:var(--hd);color:var(--sel);font-weight:600}
+.tabname{display:inline-block;font:600 12px var(--num);color:#fff;background:var(--sel);padding:2px 8px;margin-bottom:7px;letter-spacing:.06em;border-radius:3px}
+h1{font-size:clamp(1.9rem,1.1rem + 3.6vw,3.2rem);line-height:1.02;letter-spacing:-.03em;margin:0;font-weight:700}
+h2{font-size:clamp(1.25rem,1.05rem + .9vw,1.7rem);line-height:1.14;letter-spacing:-.02em;margin:0;font-weight:700;max-width:34ch}
+.lede{font-size:clamp(1rem,.96rem + .3vw,1.12rem);color:var(--lede);margin:0;max-width:64ch}
+.lede b{color:var(--ink)}
+.sub{font-size:13.5px;color:var(--muted);margin:0}
+.sub b{color:var(--ink);font-weight:700}
+.note{font-size:13.5px;color:var(--lede);margin:0;max-width:80ch}
+.note b{color:var(--ink)}
+
+/* KPI row = four cells */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{padding:12px 14px 14px;border-right:1px solid var(--line);position:relative}
+.kpi:last-child{border-right:0}
+.kpi .ref{font:12px var(--mono);color:var(--muted)}
+.kpi .n{font-family:var(--num);font-size:clamp(1.7rem,1.2rem + 1.6vw,2.6rem);font-weight:600;line-height:1.02;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi p{margin:5px 0 0;font-size:13px;line-height:1.38;color:var(--lede)}
+.kpi .src{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.kpi .sw{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:.12em;border-radius:2px}
+.kpi.inc{background:var(--inc)}.kpi.cost{background:var(--cost)}.kpi.gain{background:var(--gain)}
+
+/* inserted chart object */
+.objrow{padding:14px}
+.obj{border:1px solid var(--edge);background:#fff;padding:12px 14px 14px;position:relative}
+.obj .ot{font-size:13px;font-weight:700;margin:0 0 10px;color:var(--lede)}
+.obj.sel{outline:1px solid var(--sel)}
+.obj.sel::before,.obj.sel::after{content:"";position:absolute;width:7px;height:7px;background:#fff;border:1px solid var(--sel)}
+.obj.sel::before{left:-4px;top:-4px}.obj.sel::after{right:-4px;bottom:-4px}
+
+/* pies + cell-grid legends */
+.pies{display:grid;grid-template-columns:repeat(2,minmax(0,200px)) minmax(0,1fr);gap:16px 28px;align-items:center}
+.pies.one{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+.pies.col{grid-template-columns:minmax(0,1fr)}
+.pie{margin:0}
+.pie figcaption{font-size:13px;font-weight:700;text-align:center;margin-bottom:6px}
+.pie svg{display:block;margin:0 auto}
+.slice-t{font:600 13px var(--num);font-variant-numeric:tabular-nums}
+.grid{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.grid td:not(:first-child){font:600 15px var(--num)}
+.grid tr.inc td{background:var(--inc)}.grid tr.inc td.tot{background:var(--incT)}
+.grid tr.cost td{background:var(--cost)}.grid tr.cost td.tot{background:var(--costT)}
+.grid td.win{background:var(--gain)}
+.grid th,.grid td{border:1px solid var(--line);padding:6px 9px;text-align:right}
+.grid th{background:var(--chrome);font-size:12px;font-weight:700;color:var(--muted)}
+.grid th:first-child,.grid td:first-child{text-align:left}
+.grid td:first-child i{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px;border-radius:2px}
+.grid td small{display:block;font-size:12px;color:var(--muted);margin-left:17px}
+.grid td{font-weight:700}.grid td:first-child{font-weight:400}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ph{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:10px}
+.ph .dot{width:10px;height:10px;flex:none}
+
+/* OpenAI bars: data bars inside cells */
+.pl{display:grid;grid-template-columns:76px minmax(0,1fr) 50px;border:1px solid var(--line);border-top:0}
+.pl:first-child{border-top:1px solid var(--line)}
+.pl>*{padding:7px 9px}
+.pk{font-size:13px;color:var(--lede);border-right:1px solid var(--line)}
+.pv{font:600 15px var(--num);text-align:right;border-left:1px solid var(--line);font-variant-numeric:tabular-nums}
+.track{position:relative;display:flex;align-items:center}
+.bar{height:14px;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.more{height:14px;background:repeating-linear-gradient(135deg,var(--oai) 0 2px,transparent 2px 5px);opacity:.55}
+.half{position:absolute;left:calc(50% + 0px);top:4px;bottom:4px;width:1.5px;background:var(--ink)}
+
+/* line chart */
+.fig{position:relative}
+.fig svg{display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--lede);margin:0 0 10px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:10px;height:10px;display:inline-block;flex:none}
+.key b{font-variant-numeric:tabular-nums}
+.key .kl{color:var(--muted)}
+.gl{stroke:var(--line);stroke-width:1}
+.base{stroke:var(--ink);stroke-width:1.2}
+.tk{fill:var(--muted);font:500 12px var(--num);font-variant-numeric:tabular-nums}
+.ln{fill:none;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}
+.el{font:600 13.5px var(--num);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ann{font:600 12.5px var(--num);fill:var(--sel)}
+.cross{stroke:var(--sel);stroke-width:1;stroke-dasharray:2 3}
+.hx{stroke:var(--ink);stroke-width:1}
+.hit{cursor:crosshair;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--edge);border-radius:6px;box-shadow:0 6px 18px rgba(20,30,50,.18);padding:7px 10px;z-index:3;font-size:12.5px;line-height:1.5;min-width:150px;font-variant-numeric:tabular-nums}
+.tip[hidden]{display:none}
+.tip i{display:inline-block;width:9px;height:9px;margin-right:6px}
+details{margin-top:12px}
+summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid var(--edge);font:12px var(--mono);color:var(--muted)}
+details[open] summary::before{content:"\2212"}
+.dt{max-width:520px}
+
+/* coming up: plain rows */
+.next .c{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px}
+.when{font-weight:700;font-size:14px}
+.tag{display:inline-block;margin-left:6px;font:600 11.5px var(--num);color:var(--sel);background:var(--inc);border:1px solid var(--incT);padding:0 7px;border-radius:99px;letter-spacing:.03em}
+.what{font-size:14px;color:var(--lede)}
+
+footer .c{font-size:12.5px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+footer b{color:var(--ink)}
+footer ol{margin:6px 0 12px;padding-left:20px}
+footer a{color:var(--ink);text-decoration-color:rgba(31,35,40,.35);text-underline-offset:2px}
+footer a:hover{color:var(--sel)}
+
+/* sheet tabs: pinned at the bottom */
+.dock{position:sticky;bottom:0;z-index:5}
+.tabs{display:flex;gap:1px;background:var(--chrome2);border-top:1px solid var(--edge);border-radius:0 0 10px 10px;overflow-x:auto;scrollbar-width:thin}
+.tabs a{flex:none;padding:8px 14px;font-size:13px;color:var(--lede);text-decoration:none;background:var(--chrome);white-space:nowrap}
+.tabs a.act{background:#fff;color:var(--sel);font-weight:600;box-shadow:inset 0 3px 0 var(--sel)}
+
+
+/* landing 3D city (phones get fewer columns) */
+.hero{position:relative;display:flex;flex-direction:column;height:clamp(600px,94vh,940px);overflow:hidden;background:#34413f}
+.hero[hidden]{display:none}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse 75% 70% at 50% 52%,#4a5958,#34413f 62%,#2b3534);perspective:1500px;perspective-origin:50% 30%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.stage:focus-visible{outline:3px solid var(--sel);outline-offset:-3px}
+.world{position:absolute;left:50%;top:53%;transform-style:preserve-3d}
+.sheet{position:absolute;inset:0;background:#fbfbfd;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.35),0 50px 120px rgba(0,0,0,.35);overflow:hidden}
+.sheet>div{position:absolute;box-sizing:border-box}
+.sheet .gv{top:0;bottom:0;width:1px;background:#e3e6ee}
+.sheet .gh{left:0;right:0;height:1px;background:#e3e6ee}
+.sheet .cl{top:0;height:34px;display:flex;align-items:center;justify-content:center;font:600 14px var(--num);color:#8b93a6;background:#f0f2f7}
+.sheet .rn{left:0;width:44px;display:flex;align-items:center;justify-content:center;font:600 17px var(--num);color:#8b93a6;background:#f0f2f7}
+.sheet .on3{background:#d6e0ff!important;color:var(--sel)!important}
+.sheet .lab{display:flex;align-items:center;padding-left:18px;font:600 21px var(--cell);color:#2a3142;letter-spacing:-.01em;white-space:nowrap}
+.sheet .lab i{width:14px;height:14px;border-radius:3px;margin-right:11px;flex:none}
+.sheet .band{background:#c5d5ff}.sheet .bandg{background:#e2e6ee}.sheet .rowg{background:#f3f4f8}
+.sheet .ttl{font:700 38px var(--cell);letter-spacing:-.03em;color:#1b2333}
+.sheet .mo{display:flex;align-items:center;justify-content:center;font:600 16px var(--num);color:#3b4357;background:#edf2ff}
+.sheet .big{display:flex;align-items:center;gap:14px;padding-left:18px;font:600 22px var(--cell);color:#1b2333;white-space:nowrap}
+.sheet .big small{font:500 15px var(--num);color:#5d677c}
+.sheet .sh{filter:blur(5px)}
+.sheet .sh i{position:absolute;inset:0;background:rgba(22,32,48,.26)}
+.sheet .xc{background:rgba(43,92,255,.07)}
+.bld{position:absolute;transform-style:preserve-3d;transform:scaleZ(.02);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.hero.up .bld{transform:none}
+.bld>i,.ru>i{position:absolute;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bld>.t{left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:700;font-style:normal;color:#1b2333;letter-spacing:-.01em;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 0 5px rgba(0,0,0,.06)}
+.bld.neg>.t{color:#0b6b49;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),inset 0 0 0 5px rgba(15,138,95,.12)}
+.bld.hov>.t,.bld.pick>.t{box-shadow:inset 0 0 0 3.5px var(--sel),0 0 0 1px #fff}
+.bld.hov>.t::after,.bld.pick>.t::after{content:"";position:absolute;right:-4px;bottom:-4px;width:8px;height:8px;background:var(--sel);border:1.5px solid #fff}
+.ru{position:absolute;transform-style:preserve-3d}
+.hhead{position:relative;flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 28px;align-items:end;padding:18px 24px 16px;background:#fbfbfd;border-bottom:1px solid var(--edge);z-index:3}
+.hhead h1,.hhead p{grid-column:1}
+.hside{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.hhead h1{margin:0;font:700 clamp(26px,3vw,38px)/1.08 var(--cell);letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.hhead p{margin:7px 0 0;font-size:15px;line-height:1.45;color:var(--lede)}
+.hhead p i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 1px;vertical-align:0}
+.hhead p b{color:var(--ink);font-family:var(--num);font-weight:600}
+.hfx{display:grid;grid-template-columns:56px 30px minmax(0,1fr);width:380px;background:#fff;border:1px solid var(--line);border-radius:8px;font:13px var(--num);overflow:hidden}
+.hfx>*{padding:9px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hfx .nb{font-weight:600;color:var(--sel);text-align:center;border-right:1px solid var(--line)}
+.hfx .fxl{color:var(--muted);font-style:italic;text-align:center;border-right:1px solid var(--line)}
+.pill{font:600 14px var(--cell);color:var(--ink);background:#fff;border:0;border-radius:99px;padding:10px 17px;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.pill.go{background:var(--sel);color:#fff}
+.whatis{box-shadow:none;border:1px solid var(--line);padding:7px 14px;font-size:13px}
+.whatbox{position:absolute;right:24px;top:calc(100% + 10px);z-index:5;width:340px;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.5;color:var(--lede)}
+.whatbox[hidden]{display:none}
+.whatbox b{color:var(--ink)}
+.hbar{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px}
+.hero .tip{z-index:4}
+@media (max-width:640px){
+  .hero{height:clamp(540px,86vh,720px)}
+  .hhead{grid-template-columns:minmax(0,1fr);padding:13px 16px 12px}
+  .hhead h1{font-size:22px}
+  .hhead p{font-size:13.5px;margin-top:5px}
+  .hside{grid-column:1;grid-row:auto;align-items:flex-start;margin-top:9px}
+  .hfx{display:none!important}
+  .whatis{padding:6px 12px;font-size:12.5px}
+  .whatbox{left:16px;right:16px;width:auto}
+  .hbar{bottom:16px;padding:0 16px}
+  .pill{font-size:13px;padding:9px 13px}
+  #hreset{display:none}
+  .world{top:56%}
+}
+@media (prefers-reduced-motion:reduce){.bld{transform:none}}
+
+/* phones: re-lay out, don't shrink */
+@media (max-width:640px){
+  .book{margin:0;border:0;box-shadow:none}
+  .menus{display:none}
+  .titlebar{padding:8px 16px}
+  .titlebar .saved{display:none}
+  .fxbar{grid-template-columns:52px 28px minmax(0,1fr)}
+  .fxbar>*{padding:7px 8px}
+  .r{grid-template-columns:24px minmax(0,1fr)}
+  .r::before{font-size:11px}
+  .colhdr{grid-template-columns:24px repeat(4,minmax(0,1fr))}
+  .colhdr span:nth-child(n+6){display:none}
+  .c{padding:8px 12px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:9px 11px 10px}
+  .kpi:nth-child(2){border-right:0}
+  .kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .kpi .n{font-size:1.35rem}
+  .kpi p{font-size:12.5px}
+  .objrow{padding:10px 0}
+  .obj{border-left:0;border-right:0;padding:10px 12px 12px}
+  .pies{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+  .pies .grid{grid-column:1 / -1}
+  .pies.one,.pies.col{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr);gap:12px}
+  .next .c{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="hero" hidden>
+  <div class="hhead"><h1>Share of US businesses paying for Anthropic and OpenAI</h1><p id="hsub"></p>
+  <div class="hside"><button type="button" class="pill whatis" id="what" aria-expanded="false" aria-controls="whatbox">What is this?</button>
+  <div class="hfx" aria-live="polite"><span class="nb" id="hnb">A1</span><span class="fxl" aria-hidden="true">fx</span><output id="hfx">Point at a building to read its cell</output></div></div>
+  <div class="whatbox" id="whatbox" hidden><b>A spreadsheet you can walk around.</b> This is the Ramp AI Index sheet from the workbook below, stood up as a city. Each cell is a building as tall as its value: the share of US businesses on Ramp paying for OpenAI or Anthropic each quarter. "Show all rows" adds businesses paying for any AI and the gap between the two in points: a tower when Anthropic's share is higher, a flat tile when OpenAI's is. Drag sideways (or use the arrow keys) to turn the sheet, and double-click or press Reset view to go back. Point at or tap a building to read it.</div></div>
+  <div class="stage" id="stage" tabindex="0" role="img" aria-label=""><div class="world" id="world"></div></div>
+  <div class="hbar"><button type="button" class="pill" id="hall" aria-pressed="false">Show all rows</button><button type="button" class="pill" id="hreset">Reset view</button><a class="pill go" href="#wb">Read the full workbook <span aria-hidden="true">↓</span></a></div>
+  <div class="tip" id="ctip" hidden></div>
+</header>
+<div class="book" id="wb">
+
+  <div class="titlebar"><span class="file"><i aria-hidden="true"></i><b>Who uses AI, 2026</b></span><span class="saved">Updated Dec 2026</span></div>
+  <div class="menus" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Data</span><span>Help</span></div>
+  <div class="fxbar" role="status" aria-live="polite"><span class="nb" id="nb">A1</span><span class="fxl" aria-hidden="true">fx</span><output id="fx">Tap any number to see where it comes from</output></div>
+
+  <!-- Sheet 1: summary -->
+  <section class="ws" id="s-sum" data-tab="Summary">
+    <div class="colhdr" aria-hidden="true"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+    <div class="r"><div class="c" data-f="'Who uses AI in 2026"><h1>Who uses AI in 2026</h1></div></div>
+    <div class="r"><div class="c"><p class="lede">No one publishes a single split of AI use between businesses and the public. The 2026 numbers that do exist point two ways: <b>businesses spend most of the money</b>, while <b>most chatbot messages aren't about work</b>.</p></div></div>
+    <div class="r"><div class="kpis">
+      <div class="kpi inc" data-f="176.8   'Menlo Ventures, State of Enterprise AI, Nov 3 2026 (spend through Sep)"><div class="ref">B4</div><div class="n"><span class="sw" style="background:var(--biz)"></span>$176.8B</div><p>business AI spending in 2026, through Sep<span class="src">Menlo Ventures</span></p></div>
+      <div class="kpi cost" data-f="40   'Menlo Ventures, State of Consumer AI, Sep 15 2026 (approximate)"><div class="ref">C4</div><div class="n"><span class="sw" style="background:var(--pub)"></span>≈$40B</div><p>consumer AI spending in 2026<span class="src">Menlo Ventures</span></p></div>
+      <div class="kpi cost" data-f="=100-32.2   'OpenAI Signals v3.0, Sep 2026, personal plans only"><div class="ref">D4</div><div class="n">67.8%</div><p>of messages on ChatGPT's personal plans aren't about work<span class="src">OpenAI, Sep 2026</span></p></div>
+      <div class="kpi gain" data-f="55%   'Menlo Ventures survey, enterprise LLM API spend, 2026"><div class="ref">E4</div><div class="n"><span class="sw" style="background:var(--ant)"></span>55%</div><p>Anthropic's share of business spending on model APIs<span class="src">Menlo Ventures</span></p></div>
+    </div></div>
+    <div class="r"><div class="c"><p class="note"><b>How to read this workbook:</b> there's no single measure of "AI use", so each sheet uses a different one, and they don't add up to each other: <b>money spent</b> (Menlo Ventures), <b>what chat messages are about</b> (OpenAI, Anthropic), <b>how many businesses pay</b> (Ramp) and <b>which tools employees use</b> (LayerX). Cells marked "our math" are worked out here, not published.</p></div></div>
+  </section>
+
+  <!-- Sheet 2: money -->
+  <section class="ws" id="s-money" data-tab="Money">
+    <div class="colhdr" aria-hidden="true"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+    <div class="r"><div class="c"><span class="tabname">MONEY</span><h2>About 4 in 5 AI dollars come from businesses</h2></div></div>
+    <div class="r"><div class="c"><p class="sub">Spending on AI in 2026, US dollars · <b>two Menlo Ventures estimates, combined by us</b></p></div></div>
+    <div class="r"><div class="objrow"><div class="obj sel"><p class="ot">Chart 1 · Who pays for AI, 2026</p><div class="pies one"><figure class="pie"><div id="pie-money"></div></figure><table class="grid" id="leg-money"></table></div></div></div></div>
+    <div class="r"><div class="c"><p class="note">The business figure runs through September 2026 (Menlo's enterprise report, Nov 3). The consumer figure is Menlo's estimate for all of 2026 (Sep 15 report). The two reports use different methods, so read the split as rough. Menlo puts business spending up 5.4× on 2025, and consumer spending up more than 3×.</p></div></div>
+  </section>
+
+  <!-- Sheet 3: revenue -->
+  <section class="ws" id="s-rev" data-tab="Revenue">
+    <div class="colhdr" aria-hidden="true"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+    <div class="r"><div class="c"><span class="tabname">REVENUE</span><h2>Both big labs now earn most of their money from businesses</h2></div></div>
+    <div class="r"><div class="c"><p class="sub">Share of revenue · OpenAI hasn't published an exact split</p></div></div>
+    <div class="r"><div class="objrow"><div class="two">
+      <div class="obj"><div class="ph"><span class="dot" style="background:var(--ant)"></span>Anthropic · Jan–Sep 2026 revenue, $33.2B</div><div class="pies col"><figure class="pie"><div id="pie-ant"></div></figure><table class="grid" id="leg-ant"></table></div></div>
+      <div class="obj"><div class="ph"><span class="dot" style="background:var(--oai)"></span>OpenAI · business share of revenue</div><div id="oairev"></div><p class="note" style="margin-top:10px;font-size:12.5px">Solid = what OpenAI has said; striped = exact size not disclosed. The black line marks half.</p></div>
+    </div></div></div>
+    <div class="r"><div class="c"><p class="note">Anthropic's split is from its IPO filing (amended Nov 2). Subscriptions mix Pro and Max plans with enterprise seats, so this isn't a clean business vs. consumer split. OpenAI said business was over 40% of revenue in March; in August its CFO told investors business had passed consumer.</p></div></div>
+  </section>
+
+  <!-- Sheet 4: messages -->
+  <section class="ws" id="s-msg" data-tab="Messages">
+    <div class="colhdr" aria-hidden="true"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+    <div class="r"><div class="c"><span class="tabname">MESSAGES</span><h2>Two in three ChatGPT messages aren't about work</h2></div></div>
+    <div class="r"><div class="c"><p class="sub">Share of messages on ChatGPT's personal plans (Free, Go, Plus, Pro) · <b>leaves out ChatGPT Enterprise and Codex</b></p></div></div>
+    <div class="r"><div class="objrow"><div class="obj"><p class="ot">Chart 2 · What ChatGPT messages are about</p><div class="pies"><figure class="pie"><figcaption>Jul 2024</figcaption><div id="pie-msg1"></div></figure><figure class="pie"><figcaption>Sep 2026</figcaption><div id="pie-msg2"></div></figure><table class="grid" id="leg-msg"></table></div></div></div></div>
+    <div class="r"><div class="c"><p class="note">OpenAI sorts a sample of about 1 million messages a month (Signals v3.0, Oct 26). Business accounts are left out, so work use is undercounted. For comparison, about 35% of Claude chats are personal on weekdays, rising to just under half on weekends (Anthropic Economic Index, June 2026).</p></div></div>
+  </section>
+
+  <!-- Sheet 5: API spend -->
+  <section class="ws" id="s-api" data-tab="API spend">
+    <div class="colhdr" aria-hidden="true"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+    <div class="r"><div class="c"><span class="tabname">API SPEND</span><h2>Share of business spending on model APIs</h2></div></div>
+    <div class="r"><div class="c"><p class="sub">Share of enterprise spending on LLM APIs · Menlo Ventures survey of nearly 400 US enterprise decision-makers</p></div></div>
+    <div class="r"><div class="objrow"><div class="obj"><p class="ot">Chart 3 · Enterprise LLM API spend by lab</p><div class="pies"><figure class="pie"><figcaption>2025</figcaption><div id="pie-api1"></div></figure><figure class="pie"><figcaption>2026</figcaption><div id="pie-api2"></div></figure><table class="grid" id="leg-api"></table></div></div></div></div>
+    <div class="r"><div class="c"><p class="note"><b>Ramp's token data:</b> Anthropic took 58.1% of business token spending in the week to Dec 11, 2026, among Ramp businesses that use its token-spend tool. Anthropic and OpenAI together hold 86% of the API spending above, up from 67% a year earlier. Menlo Ventures is an investor in Anthropic and says so in its report.</p></div></div>
+  </section>
+
+  <!-- Sheet 6: Ramp -->
+  <section class="ws" id="s-ramp" data-tab="Who pays">
+    <div class="colhdr" aria-hidden="true"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+    <div class="r"><div class="c"><span class="tabname">WHO PAYS</span><h2>Share of US businesses paying each AI provider</h2></div></div>
+    <div class="r"><div class="c"><p class="sub">% of US businesses on Ramp paying each provider in a month · Jul 2023 – Nov 2026</p></div></div>
+    <div class="r"><div class="objrow"><div class="obj"><p class="ot">Chart 4 · Ramp AI Index, monthly</p><div class="key" id="tkey"></div>
+      <div class="fig"><div id="trend"></div><div class="tip" id="tip" hidden></div></div>
+      <details><summary>Show the monthly numbers</summary><table class="grid dt" id="tdata"></table></details></div></div></div>
+    <div class="r"><div class="c"><p class="note">Ramp counts a business when its card, invoice or bank payments include a charge from the provider that month (85,000+ firms). Ramp acknowledges its customers may adopt AI faster than average. It revised its method in June 2026; this is the current series as posted to FRED on Dec 9, which now starts in July 2023. Many businesses pay both labs, so this one stays a line, not a pie.</p></div></div>
+  </section>
+
+  <!-- Sheet 7: tools -->
+  <section class="ws" id="s-tools" data-tab="At work">
+    <div class="colhdr" aria-hidden="true"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+    <div class="r"><div class="c"><span class="tabname">AT WORK</span><h2>But employees mostly chat with ChatGPT and Copilot</h2></div></div>
+    <div class="r"><div class="c"><p class="sub">Share of workplace AI users and of conversations, by tool · LayerX, 2026</p></div></div>
+    <div class="r"><div class="objrow"><div class="obj"><p class="ot">Chart 5 · Workplace AI tools</p><div class="pies"><figure class="pie"><figcaption>Users</figcaption><div id="pie-tool1"></div></figure><figure class="pie"><figcaption>Conversations</figcaption><div id="pie-tool2"></div></figure><table class="grid" id="leg-tool"></table></div></div></div></div>
+    <div class="r"><div class="c"><p class="note">"Others" is our grouping of Gemini Enterprise (5.2% of users, 2.1% of conversations), the Copilot consumer app (3.7%, 2.1%) and DeepSeek (0.4%, 0.3%). Microsoft 365 Copilot is the assistant inside Word, Excel, Outlook and Teams. It is not GitHub Copilot, which isn't in this data. LayerX sells AI security tools and doesn't publish its sample size or time window, so read this as a rough picture. It also finds that 47% of workplace AI conversations happen on personal accounts.</p></div></div>
+  </section>
+
+  <!-- Sheet 8: coming up -->
+  <section class="ws next" id="s-next" data-tab="Coming up">
+    <div class="colhdr" aria-hidden="true"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+    <div class="r"><div class="c" style="display:block"><span class="tabname">COMING UP</span><h2>What could update this workbook</h2><p class="sub" style="margin-top:6px">Scheduled or expected releases, as of Dec 2026</p></div></div>
+    <div class="r"><div class="c"><div class="when">Mid-Jan 2027<span class="tag">likely</span></div><div class="what">Ramp AI Index with December data. Ramp publishes monthly; the last update was Dec 9.</div></div></div>
+    <div class="r"><div class="c"><div class="when">Early 2027<span class="tag">expected</span></div><div class="what">Anthropic's first results as a public company (it listed on Nasdaq on Nov 19), with a fresh usage vs. subscription revenue split.</div></div></div>
+    <div class="r"><div class="c"><div class="when">No date<span class="tag">open</span></div><div class="what">OpenAI's public IPO filing, which would show its consumer vs. business revenue. OpenAI filed in private in June and says timing is undecided.</div></div></div>
+    <div class="r"><div class="c"><div class="when">No set schedule<span class="tag">irregular</span></div><div class="what">OpenAI Signals (last Oct 26) and the Anthropic Economic Index (last June 26) update the work vs. personal split.</div></div></div>
+    <div class="r"><div class="c"><div class="when">Not announced</div><div class="what">Anyone publishing one business vs. public split of all AI use.</div></div></div>
+  </section>
+
+  <footer class="ws" id="s-src" data-tab="Sources">
+    <div class="colhdr" aria-hidden="true"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+    <div class="r"><div class="c">
+    <b>Sources</b>
+    <ol>
+      <li><a href="https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf">Menlo Ventures, 2026: The State of Enterprise AI</a> (Nov 3, 2026): business spending, API shares.</li>
+      <li><a href="https://menlovc.com/wp-content/uploads/2026/09/menlo_ventures_consumer_ai_report-2026.pdf">Menlo Ventures, 2026: The State of Consumer AI</a> (Sep 15, 2026): consumer spending.</li>
+      <li><a href="https://openai.com/signals/data/">OpenAI Signals v3.0</a> (Oct 26, 2026), work-share figures as read by <a href="https://ppc.land/writing-drops-from-34-to-21-of-chatgpt-requests-since-july-2024/">PPC Land</a>.</li>
+      <li><a href="https://www.anthropic.com/research/economic-index-june-2026-report">Anthropic Economic Index: Cadences</a> (Jun 26, 2026).</li>
+      <li>Anthropic Form S-1/A (Nov 2, 2026), via <a href="https://fourweekmba.com/ai-anthropics-q3-subscription-revenue-grew-15x-to-3-7b/">FourWeekMBA</a> and <a href="https://sec-api.io/insights/anthropic-ant-s-1-ipo-sec-filing-analysis">sec-api.io</a>.</li>
+      <li><a href="https://www.unite.ai/openai-tells-investors-enterprise-revenue-has-overtaken-its-chatgpt-consumer-business/">Unite.AI on OpenAI's revenue mix</a> (Aug 2026, citing CNBC).</li>
+      <li>Ramp AI Index on FRED: <a href="https://fred.stlouisfed.org/data/RAMPAIANTHROPIC">Anthropic</a>, <a href="https://fred.stlouisfed.org/data/RAMPAIOPENAI">OpenAI</a>, <a href="https://fred.stlouisfed.org/data/RAMPAIALL">any AI</a> (Dec 9, 2026); token share from <a href="https://ramp.com/data/ai-index">ramp.com</a>.</li>
+      <li><a href="https://layerxsecurity.com/library/reports/state-of-ai-usage-report-2026/">LayerX, State of AI Usage Report 2026</a>.</li>
+      <li>Listing news: <a href="https://betanews.com/article/anthropic-stock-ipo-nasdaq-debut/">BetaNews</a> (Anthropic, Nov 19); <a href="https://www.wealthprofessional.ca/news/industry-news/openai-files-ipo-registration-but-dont-expect-market-debut-to-be-imminent/392662">Wealth Professional</a> (OpenAI filing, June).</li>
+    </ol>
+    Menlo Ventures is an investor in Anthropic. Made with Claude (by Anthropic) for the claude-works gallery · spreadsheet-style page with a 3D city view · data checked Dec 16, 2026.
+    </div></div>
+  </footer>
+
+  <div class="dock">
+    <nav class="tabs" id="tabs" aria-label="Sheets"></nav>
+  </div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const f1 = v => v.toFixed(1);
+const INK = '#1b2333', WHITE = '#ffffff';
+const HEX = {biz:'#2B5CFF', pub:'#E0457B', ant:'#F08A24', oai:'#0F8A5F', goo:'#6FB6F2', ms:'#6A4BD6', oth:'#8A93A3'};
+
+/* ---------- data (sources in the footer) ---------- */
+const MONEY = [{name:'Businesses', v:176.8, hex:'biz', txt:'$176.8B'}, {name:'Consumers', v:40, hex:'pub', txt:'≈$40B'}];
+const MSG = [{lb:'Jul 2024', work:51.6}, {lb:'Sep 2026', work:32.2}];
+const ANTREV = [{name:'Usage-based, mostly API', v:26.3}, {name:'Subscriptions', v:6.9}];
+const OAIBIZ = [{k:'Mar 2026', v:40, t:'40%+'}, {k:'Aug 2026', v:50, t:'50%+'}];
+const API = [
+  {name:'Anthropic', hex:'ant', a:40, b:55},
+  {name:'OpenAI', hex:'oai', a:27, b:31},
+  {name:'Google', hex:'goo', a:21, b:9},
+  {name:'Everyone else', sub:'remainder, our math', hex:'oth', a:12, b:5}];
+/* "Others" = Gemini Enterprise 5.18 / 2.07, Copilot consumer app 3.69 / 2.08, DeepSeek 0.42 / 0.26 */
+const TOOLS = [
+  {name:'ChatGPT', hex:'oai', u:36.19, s:55.08},
+  {name:'Microsoft 365 Copilot', hex:'ms', u:29.57, s:23.61},
+  {name:'Gemini', sub:'consumer app', hex:'goo', u:13.02, s:10.43},
+  {name:'Claude', hex:'ant', u:11.93, s:6.47},
+  {name:'Others', sub:'see note below', hex:'oth', u:9.29, s:4.41}];
+/* % of US businesses on Ramp paying each provider, monthly Jul 2023 - Nov 2026 (FRED, updated Dec 9, 2026) */
+const RAMP_START = 6;   /* index 0 = Jul 2023 */
+const RAMP = {
+  all:[24.460,25.282,26.377,27.133,28.042,29.301,30.247,30.499,31.021,30.633,30.999,31.243,31.707,31.923,32.783,33.395,34.048,34.378,
+       35.444,36.534,37.350,38.864,40.166,41.077,42.405,43.376,43.655,43.490,44.298,44.361,45.376,47.617,50.028,51.872,53.124,53.857,54.707,55.116,55.764,56.737,57.762],
+  ant:[0.138,0.181,0.564,0.747,0.853,1.021,1.046,1.064,4.254,4.823,4.700,5.390,6.767,7.647,8.352,9.029,9.766,10.074,
+       10.535,10.927,11.852,11.774,12.290,13.502,14.804,15.535,15.883,16.516,17.113,17.699,21.001,26.816,33.565,38.049,40.546,41.931,43.034,43.369,43.609,44.707,45.551],
+  oai:[24.421,25.253,26.259,26.987,27.856,29.134,30.087,30.329,30.562,30.048,30.438,30.499,30.662,30.619,31.500,31.866,32.320,32.660,
+       33.685,34.703,35.336,37.088,38.370,39.074,39.934,40.670,40.902,40.564,41.028,40.896,40.743,40.800,39.966,39.318,39.243,39.069,39.363,39.426,40.557,40.506,40.643]};
+
+/* ---------- helpers ---------- */
+const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const textOn = h => lum(h) > .18 ? INK : WHITE;
+const tint = (h, p = .45) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * p + 255 * (1 - p)).toString(16).padStart(2, '0')).join('');
+const C = k => k === 'antT' ? tint(HEX.ant) : HEX[k];
+const keyHtml = items => items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('');
+
+function pieSvg(size, sl, label) {
+  const r = size / 2 - 2, c = size / 2, tot = sl.reduce((a, s) => a + s.v, 0);
+  const at = (a, rr) => `${(c + rr * Math.cos(a)).toFixed(2)} ${(c + rr * Math.sin(a)).toFixed(2)}`;
+  let a0 = -Math.PI / 2, g = '', t = '';
+  sl.forEach(s => {
+    const f = s.v / tot, a1 = a0 + f * 2 * Math.PI;
+    g += `<path d="M${c} ${c}L${at(a0, r)}A${r} ${r} 0 ${f > .5 ? 1 : 0} 1 ${at(a1, r)}Z" fill="${C(s.hex)}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"><title>${s.name}: ${s.t}</title></path>`;
+    if (f >= .1) {
+      const m = (a0 + a1) / 2, rr = r * (f > .5 ? .42 : f < .15 ? .7 : .62);
+      t += `<text class="slice-t" x="${(c + rr * Math.cos(m)).toFixed(1)}" y="${(c + rr * Math.sin(m) + 4.5).toFixed(1)}" text-anchor="middle" fill="${textOn(C(s.hex))}">${s.t}</text>`;
+    }
+    a0 = a1;
+  });
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${label}: ${sl.map(s => `${s.name} ${s.t}`).join(', ')}">${g}${t}</svg>`;
+}
+const FITS = [];
+function fitChart(host, draw, after) {
+  let lastW = 0;
+  const run = force => {
+    const w = Math.round(host.clientWidth);
+    if (!w || (w === lastW && force !== true)) return;
+    lastW = w; host.innerHTML = draw(w); if (after) after(host);
+  };
+  FITS.push(run);
+  run();
+  new ResizeObserver(run).observe(host);
+}
+const pie = (id, sl, label) => fitChart($(id), w => pieSvg(Math.min(w, 200), sl, label));
+/* legend tables are cell grids; each value cell carries its source as a formula */
+const LEGREG = [];
+const legend = (id, cols, rows, again) => { if (!again) LEGREG.push([id, cols, rows]); $(id).innerHTML = `<thead><tr><th></th>${cols.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
+  rows.map(r => `<tr${r.band ? ` class="${r.band}"` : ''}><td><i style="background:${C(r.hex)}"></i>${r.name}${r.sub ? `<small>${r.sub}</small>` : ''}</td>${r.vals.map((v, j) => `<td${(r.win || []).includes(j) ? ' class="win"' : (r.tot || []).includes(j) ? ' class="tot"' : ''} data-f="${(r.fs && r.fs[j]) || v}">${v}</td>`).join('')}</tr>`).join('') + `</tbody>`; };
+
+/* money */
+const tot = MONEY.reduce((a, s) => a + s.v, 0), share = v => Math.round(v / tot * 100) + '%';
+pie('pie-money', MONEY.map(s => ({...s, t: share(s.v)})), 'AI spending in 2026');
+legend('leg-money', ['2026', 'Share (our math)'], MONEY.map((s, i) => ({...s, band: i ? 'cost' : 'inc', tot: [1], vals: [s.txt, share(s.v)],
+  fs: [i ? "40   'Menlo Ventures, consumer AI, 2026 (approximate)" : "176.8   'Menlo Ventures, enterprise AI, 2026 through Sep", `=${s.v}/(176.8+40)   'our math`]})));
+
+/* labs' revenue */
+const arT = ANTREV.reduce((a, s) => a + s.v, 0);
+const ANTS = ANTREV.map((s, i) => ({name: s.name, v: s.v, hex: i ? 'antT' : 'ant', t: Math.round(s.v / arT * 100) + '%'}));
+pie('pie-ant', ANTS, 'Anthropic revenue, January to September 2026');
+legend('leg-ant', ['Jan–Sep 2026', 'Share'], ANTS.map(s => ({...s, vals: ['$' + s.v + 'B', s.t], fs: [`${s.v}   'Anthropic Form S-1/A, Nov 2 2026`, `=${s.v}/33.2`]})));
+$('oairev').innerHTML = OAIBIZ.map(r => `<div class="pl"><span class="pk">${r.k}</span><div class="track"><div class="bar" data-w="${r.v}" style="background:var(--oai)"></div><div class="more" style="width:7%"></div><i class="half"></i></div><span class="pv" data-f="'${r.t}   OpenAI, as reported (Unite.AI, citing CNBC)">${r.t}</span></div>`).join('');
+
+/* messages */
+const MSGS = MSG.map(r => [{name: 'About work', v: r.work, hex: 'biz', t: f1(r.work) + '%'}, {name: 'Not about work', v: 100 - r.work, hex: 'pub', t: f1(100 - r.work) + '%'}]);
+pie('pie-msg1', MSGS[0], 'ChatGPT personal-plan messages, July 2024');
+pie('pie-msg2', MSGS[1], 'ChatGPT personal-plan messages, September 2026');
+legend('leg-msg', MSG.map(r => r.lb), MSGS[0].map((s, j) => ({...s, band: j ? 'cost' : 'inc', tot: [1], vals: MSGS.map(m => m[j].t), fs: MSG.map(r => j ? `=100-${r.work}` : `${r.work}   'OpenAI Signals v3.0`)})));
+
+/* API share */
+const API2 = ['a', 'b'].map(k => API.map(p => ({name: p.name, v: p[k], hex: p.hex, t: p[k] + '%'})));
+pie('pie-api1', API2[0], 'Enterprise LLM API spending, 2025');
+pie('pie-api2', API2[1], 'Enterprise LLM API spending, 2026');
+legend('leg-api', ['2025', '2026'], API.map((p, i) => ({...p, win: i ? [] : [1], vals: [p.a + '%', p.b + '%'],
+  fs: p.sub ? ['=100-40-27-21   \'our math', '=100-55-31-9   \'our math'] : [`${p.a}%   'Menlo Ventures, 2025`, `${p.b}%   'Menlo Ventures, 2026`]})));
+
+/* workplace tools */
+const T2 = ['u', 's'].map(k => TOOLS.map(p => ({name: p.name, v: p[k], hex: p.hex, t: f1(p[k]) + '%'})));
+pie('pie-tool1', T2[0], 'Share of workplace AI users by tool');
+pie('pie-tool2', T2[1], 'Share of workplace AI conversations by tool');
+legend('leg-tool', ['Users', 'Conversations'], TOOLS.map((p, i) => ({...p, win: i ? [] : [0, 1], vals: [f1(p.u) + '%', f1(p.s) + '%'],
+  fs: p.sub === 'see note below' ? ['=5.18+3.69+0.42   \'our math', '=2.07+2.08+0.26   \'our math'] : [`${p.u}%   'LayerX, 2026`, `${p.s}%   'LayerX, 2026`]})));
+
+requestAnimationFrame(() => requestAnimationFrame(() =>
+  document.querySelectorAll('.bar').forEach(el => el.style.width = el.dataset.w + '%')));
+
+/* ---------- Ramp line chart, drawn at real width ---------- */
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const N = RAMP.ant.length;
+const when = (i, short) => { const j = i + RAMP_START; return short ? `${MON[j % 12]} '${String(2023 + Math.floor(j / 12)).slice(2)}` : `${MON[j % 12]} ${2023 + Math.floor(j / 12)}`; };
+const SER = [{k:'all', name:'Any AI', c:'oth', dash:'6 5'}, {k:'ant', name:'Anthropic', c:'ant'}, {k:'oai', name:'OpenAI', c:'oai'}];
+const XC = RAMP.ant.findIndex((v, i) => v > RAMP.oai[i]);
+const drawKey = () => $('tkey').innerHTML = `<span class="kl">${when(N - 1)}:</span>` + keyHtml(SER.map(s => [C(s.c), `${s.name} <b>${f1(RAMP[s.k][N - 1])}%</b>`]));
+drawKey();
+let G = null, cur = null;
+
+function drawTrend(w) {
+  const phone = w < 560;
+  const h = phone ? Math.round(Math.min(420, Math.max(300, w * .9))) : Math.round(Math.max(320, Math.min(420, w * .45)));
+  const m = phone ? {t:28, r:8, b:26, l:30} : {t:28, r:132, b:34, l:40};
+  const pw = w - m.l - m.r, ph = h - m.t - m.b, top = 60;
+  const x = i => m.l + i / (N - 1) * pw, y = v => m.t + ph - v / top * ph;
+  G = {m, pw, x, y, w};
+  let g = '';
+  [0, 20, 40, 60].forEach(t => g += `<line class="gl" x1="${m.l}" x2="${w - m.r}" y1="${y(t)}" y2="${y(t)}"/><text class="tk" x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`);
+  for (let i = 0; i < N; i++) g += `<line class="gl" x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${m.t + ph}" stroke-opacity="${(i + RAMP_START) % 12 ? .35 : 1}"/>`;
+  [6, 18, 30].forEach(i => g += `<text class="tk" x="${x(i)}" y="${h - m.b + 18}" text-anchor="middle">${2023 + (i + RAMP_START) / 12}</text>`);
+  g += `<line class="base" x1="${m.l}" x2="${w - m.r}" y1="${y(0)}" y2="${y(0)}"/>`;
+  const cx = x(XC), cy = y(RAMP.ant[XC]);
+  g += `<line class="cross" x1="${cx}" x2="${cx}" y1="${m.t - 6}" y2="${cy}"/>`;
+  g += `<text class="ann" x="${cx + 6}" y="${m.t - 12}" text-anchor="end">${phone ? 'Lines cross' : 'Anthropic and OpenAI lines cross'} · ${when(XC, true)}</text>`;
+  g += SER.map(s => `<path class="ln" stroke="${C(s.c)}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''} d="${RAMP[s.k].map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('')}"/>`).join('');
+  g += `<rect x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+  if (!phone) {
+    const lab = SER.map(s => ({s, v: RAMP[s.k][N - 1], yy: y(RAMP[s.k][N - 1])})).sort((a, b) => a.yy - b.yy);
+    for (let i = 1; i < lab.length; i++) if (lab[i].yy - lab[i - 1].yy < 16) lab[i].yy = lab[i - 1].yy + 16;
+    lab.forEach(o => g += `<rect x="${x(N - 1) + 8}" y="${o.yy - 4.5}" width="9" height="9" fill="${C(o.s.c)}"/><text class="el" x="${x(N - 1) + 22}" y="${o.yy + 4}">${o.s.name} ${f1(o.v)}%</text>`);
+  }
+  g += `<line class="hx" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" visibility="hidden"/>`;
+  SER.forEach(s => g += `<circle class="hd" r="4.5" fill="${C(s.c)}" stroke="#fff" stroke-width="2" visibility="hidden"/>`);
+  g += `<rect class="hit" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/>`;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Share of US businesses on Ramp paying Anthropic, OpenAI or any AI provider, July 2023 to November 2026. The Anthropic and OpenAI lines cross in ${when(XC)}. In ${when(N - 1)}: Anthropic ${f1(RAMP.ant[N - 1])} percent, OpenAI ${f1(RAMP.oai[N - 1])} percent, any AI ${f1(RAMP.all[N - 1])} percent.">${g}</svg>`;
+}
+function bindTrend(host) {
+  const svg = host.querySelector('svg'), hit = svg.querySelector('.hit'), hx = svg.querySelector('.hx'), dots = svg.querySelectorAll('.hd'), tip = $('tip');
+  tip.hidden = true;
+  const hide = () => { tip.hidden = true; hx.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); };
+  const show = e => {
+    const r = svg.getBoundingClientRect(), {m, pw, x, y, w} = G;
+    const i = Math.max(0, Math.min(N - 1, Math.round((e.clientX - r.left - m.l) / pw * (N - 1)))), xi = x(i);
+    hx.setAttribute('x1', xi); hx.setAttribute('x2', xi); hx.setAttribute('visibility', 'visible');
+    SER.forEach((s, j) => { dots[j].setAttribute('cx', xi); dots[j].setAttribute('cy', y(RAMP[s.k][i])); dots[j].setAttribute('visibility', 'visible'); });
+    tip.innerHTML = `<b>${when(i)}</b>` + SER.slice().sort((a, b) => RAMP[b.k][i] - RAMP[a.k][i]).map(s => `<div><i style="background:${C(s.c)}"></i>${s.name} <b>${f1(RAMP[s.k][i])}%</b></div>`).join('');
+    tip.hidden = false;
+    const tw = tip.offsetWidth;
+    tip.style.left = (xi + 14 + tw > w ? Math.max(0, xi - 14 - tw) : xi + 14) + 'px';
+    tip.style.top = (m.t + 6) + 'px';
+    setFx(`${when(i)}!B${i + 2}`, `'Ramp AI Index via FRED: Anthropic ${f1(RAMP.ant[i])}%, OpenAI ${f1(RAMP.oai[i])}%, any AI ${f1(RAMP.all[i])}%`);
+  };
+  hit.addEventListener('pointermove', show);
+  hit.addEventListener('pointerdown', show);
+  hit.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  cur = {hit, hide};
+}
+document.addEventListener('pointerdown', e => { if (cur && e.target !== cur.hit) cur.hide(); });
+fitChart($('trend'), drawTrend, bindTrend);
+
+/* ---------- landing 3D city (computers only): the Ramp sheet stood up ---------- */
+const small = matchMedia('(max-width: 640px)');
+/* quarterly columns ending Nov 2026; phones get the last six quarters so the roofs stay readable */
+let QI = [], PH = false, LW = 230, W3 = 0, FULL = false, NR = 5, D3 = 0, ROWS = [];
+const RN = 44, CW = 70, HH = 34, RH = 78, HMAX = 300;
+const HOME = () => PH ? {tilt: 50, spin: -12} : {tilt: 55, spin: -18};
+const LETTER = n => String.fromCharCode(65 + n);
+const ROWS3 = [
+  {k: 'all', name: 'Any AI', c: 'oth', wall: '#c9d5f3', roof: '#e8eefc', fred: 'ALL'},
+  {k: 'oai', name: 'OpenAI', c: 'oai', wall: '#9fd3bb', roof: '#dcf1e6', fred: 'OPENAI'},
+  {k: 'ant', name: 'Anthropic', c: 'ant', wall: '#f3c08a', roof: '#fde2c3', fred: 'ANTHROPIC'},
+  {k: 'lead', name: 'Gap, Anthropic − OpenAI', wall: '#f3c08a', roof: '#fde2c3'}];
+const val3 = (k, i) => k === 'lead' ? RAMP.ant[i] - RAMP.oai[i] : RAMP[k][i];
+const shade = (h, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - k)).toString(16).padStart(2, '0')).join('');
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+/* window tiles: 4 bays x 3 floors; side tiles are the same turned 90 degrees */
+const TILES = [0, 1, 2].map(() => {
+  const lit = []; for (let f = 0; f < 3; f++) for (let b = 0; b < 4; b++) lit.push(rnd() < .2);
+  const mk = side => {
+    let r = '';
+    lit.forEach((on, n) => {
+      const b = n % 4, f = Math.floor(n / 4), x = side ? f * 15 + 4 : b * 13 + 3, y = side ? b * 13 + 3 : f * 15 + 4;
+      r += `<rect x="${x}" y="${y}" width="7" height="7" rx="1" fill="${on ? '#ffe28a' : 'rgba(34,48,74,.42)'}"/>` + (on ? `<rect x="${x}" y="${y}" width="7" height="3" fill="#fff4c4"/>` : '');
+    });
+    const w = side ? 45 : 52, h = side ? 52 : 45;
+    return {url: `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${r}</svg>`)}")`, w, h};
+  };
+  return {front: mk(false), side: mk(true)};
+});
+const AO = d => `linear-gradient(to ${d},rgba(255,255,255,.12),rgba(255,255,255,0) 30%,rgba(0,0,0,0) 62%,rgba(12,22,40,.3))`;
+function faces(w, d, h, wall, win, sh) {
+  /* five faces of a box of footprint w x d and height h; sh = shade per face (south, north, east, west) */
+  /* win = true uses the window tile set on the building (CSS vars --wf front, --ws side) */
+  const bg = (dir, k, side) => `background:${AO(dir)}${win ? `,var(${side ? '--ws' : '--wf'}) ${side ? '2px ' + Math.round(rnd() * 13) : Math.round(rnd() * 13) + 'px 2'}px/${side ? '45px 52px' : '52px 45px'}` : ''},${shade(wall, k)}`;
+  return `<i style="left:0;top:${d - h}px;width:${w}px;height:${h}px;${bg('bottom', sh[0], 0)};transform-origin:50% 100%;transform:rotateX(-90deg)"></i>` +
+    `<i style="left:0;top:0;width:${w}px;height:${h}px;${bg('top', sh[1], 0)};transform-origin:50% 0;transform:rotateX(90deg)"></i>` +
+    `<i style="left:${w - h}px;top:0;width:${h}px;height:${d}px;${bg('right', sh[2], 1)};transform-origin:100% 50%;transform:rotateY(90deg)"></i>` +
+    `<i style="left:0;top:0;width:${h}px;height:${d}px;${bg('left', sh[3], 1)};transform-origin:0 50%;transform:rotateY(-90deg)"></i>`;
+}
+const V3 = {tilt: 55, spin: -18, s: 1, x: 0};
+let built = false, hovB = null, pickB = null;
+function build3() {
+  PH = small.matches; QI = []; for (let i = N - 1; i >= 0 && QI.length < (PH ? 6 : 14); i -= 3) QI.unshift(i);
+  LW = PH ? 150 : 230; W3 = RN + LW + QI.length * CW; seed = 7;
+  ROWS = (FULL ? ROWS3 : ROWS3.filter(r => r.k === 'oai' || r.k === 'ant')).map((r, n) => Object.assign({}, r, {row: 3 + n}));
+  NR = ROWS.length + 3; D3 = HH + NR * RH;
+  const leadR = ROWS.find(r => r.k === 'lead');
+  Object.assign(V3, HOME()); Object.assign(T3, HOME());
+  const sheet = [], blds = [];
+  const colX = j => RN + LW + j * CW, rowY = r => HH + (r - 1) * RH;
+  /* grid, headers, labels */
+  sheet.push(`<div class="cl" style="left:0;width:${RN}px"></div><div class="cl" data-c="-1" style="left:${RN}px;width:${LW}px">A</div>`);
+  QI.forEach((i, j) => sheet.push(`<div class="cl" data-c="${j}" style="left:${colX(j)}px;width:${CW}px">${LETTER(j + 1)}</div>`));
+  for (let r = 1; r <= NR; r++) sheet.push(`<div class="rn" data-r="${r}" style="top:${rowY(r)}px;height:${RH}px">${r}</div>`);
+  sheet.push(`<div class="mo" style="left:${RN}px;top:${rowY(2)}px;width:${W3 - RN}px;height:${RH}px;background:#edf2ff"></div>`);
+  if (leadR) sheet.push(`<div class="rowg" style="left:${RN}px;top:${rowY(leadR.row)}px;width:${W3 - RN}px;height:${RH}px"></div>`);
+  const xj = QI.findIndex(i => i >= XC);
+  sheet.push(`<div class="xc" style="left:${colX(xj)}px;top:${rowY(2)}px;width:${CW}px;height:${RH * (ROWS.length + 1)}px"></div>`);
+  QI.forEach((i, j) => sheet.push(`<div class="mo" style="left:${colX(j)}px;top:${rowY(2)}px;width:${CW}px;height:${RH}px;background:transparent">${when(i, true)}</div>`));
+  sheet.push(`<div class="lab ttl" style="left:${RN}px;top:${rowY(1)}px;height:${RH}px">Who uses AI in 2026</div>`);
+  sheet.push(`<div class="lab band" style="left:${RN}px;top:${rowY(2)}px;width:${LW}px;height:${RH}px">${PH ? 'Who pays, %' : 'Who pays, % of firms'}</div>`);
+  ROWS.forEach(r => sheet.push(`<div class="lab${r.k === 'lead' ? ' bandg' : ''}" style="left:${RN}px;top:${rowY(r.row)}px;width:${LW}px;height:${RH}px">${r.c ? `<i style="background:${C(r.c)}"></i>` : ''}${PH && r.k === 'lead' ? 'Gap, pts' : r.k === 'lead' ? r.name + ', pts' : r.name}</div>`));
+  sheet.push(`<div class="big" style="left:${RN}px;top:${rowY(NR)}px;width:${W3 - RN}px;height:${RH}px"><small>${PH ? 'Ramp AI Index via FRED' : 'Ramp AI Index via FRED, Dec 9, 2026 · share of US businesses on Ramp paying each provider'}</small></div>`);
+  for (let r = 1; r <= NR + 1; r++) sheet.push(`<div class="gh" style="top:${HH + (r - 1) * RH}px"></div>`);
+  for (let j = 0; j <= QI.length; j++) sheet.push(`<div class="gv" style="left:${colX(j)}px"></div>`);
+  sheet.push(`<div class="gv" style="left:${RN}px"></div>`);
+  /* buildings + their shadows */
+  let n = 0;
+  ROWS.forEach(R => QI.forEach((i, j) => {
+    const v = val3(R.k, i), neg = v < 0, w = CW - 14, d = RH - 22, x = colX(j) + 7, y = rowY(R.row) + 11;
+    const h = neg ? 1 : Math.max(3, v / 60 * HMAX), tile = Math.floor(rnd() * 3);
+    const txt = R.k === 'lead' ? (v > 0 ? '+' : '−') + f1(Math.abs(v)) : f1(v), fs = Math.min(21, w * .4);
+    if (!neg && h > 6) {
+      const L = h * .42, dx = L * .45, dy = L * .75;
+      sheet.push(`<div class="sh" style="left:${x}px;top:${y}px;width:${w + dx}px;height:${d + dy}px"><i style="clip-path:polygon(0 0,${w}px 0,${w + dx}px ${dy}px,${w + dx}px ${d + dy}px,${dx}px ${d + dy}px,0 ${d}px)"></i></div>`);
+    }
+    let unit = '';
+    if (h > 40) {
+      const uw = 14, ud = 11, uh = 7, ux = 5 + Math.round(rnd() * 6), uy = 4;
+      unit = `<b class="ru" style="left:${ux}px;top:${uy}px;width:${uw}px;height:${ud}px;transform:translateZ(${h}px)"><i style="left:0;top:0;width:${uw}px;height:${ud}px;background:${shade(R.roof, .04)};transform:translateZ(${uh}px)"></i>${faces(uw, ud, uh, R.roof, false, [.12, .25, .2, .08])}</b>`;
+    }
+    const wall = neg ? '#dcf1e6' : R.wall, roof = neg ? '#dcf1e6' : R.roof;
+    blds.push(`<div class="bld${neg ? ' neg' : ''} w${tile}" data-k="${R.k}" data-i="${i}" data-j="${j}" data-r="${R.row}" style="left:${x}px;top:${y}px;width:${w}px;height:${d}px;transition-delay:${j * 45 + n % 4 * 20 + (R.row - 3) * (FULL ? 110 : 380)}ms">` +
+      (neg ? '' : faces(w, d, h, wall, h > 22, [.07, .3, .2, 0])) +
+      `<i class="t" style="background:${roof};transform:translateZ(${h}px);font-size:${fs}px">${txt}</i>${unit}</div>`);
+    n++;
+  }));
+  $('world').style.width = W3 + 'px'; $('world').style.height = D3 + 'px';
+  const css = document.createElement('style');
+  css.textContent = TILES.map((t, n) => `.w${n}{--wf:${t.front.url};--ws:${t.side.url}}`).join('');
+  document.head.appendChild(css);
+  $('world').innerHTML = `<div class="sheet">${sheet.join('')}</div>${blds.join('')}`;
+  $('stage').setAttribute('aria-label', `A 3D spreadsheet city of the Ramp AI Index, quarterly from ${when(QI[0])} to ${when(N - 1)}. Each building is as tall as the share of US businesses paying for ${FULL ? 'any AI, ' : ''}OpenAI or Anthropic. The two shares cross in ${when(XC)}; in ${when(N - 1)} Anthropic is at ${f1(RAMP.ant[N - 1])} percent and OpenAI at ${f1(RAMP.oai[N - 1])} percent. The full monthly numbers are in the workbook below.`);
+  built = true;
+}
+const SPIN = 35, TMIN = 38, TMAX = 64, T3 = {tilt: 55, spin: -18};
+function fit3() {
+  const st = $('stage'), sw = st.clientWidth || 1200, sh = st.clientHeight || 700, H = HOME(), a = Math.abs(H.spin * Math.PI / 180), t = H.tilt * Math.PI / 180;
+  const pw = W3 * Math.cos(a) + D3 * Math.sin(a), ph = (W3 * Math.sin(a) + D3 * Math.cos(a)) * Math.cos(t) + HMAX * .55 * Math.sin(t);
+  V3.s = Math.min(1.15, sw * (PH ? 1.04 : .96) / pw, sh * .92 / ph);
+  view3();
+}
+const view3 = () => $('world').style.transform = `translate(-50%,-50%) scale3d(${V3.s},${V3.s},${V3.s}) rotateX(${V3.tilt}deg) rotateZ(${V3.spin}deg)`;
+let easeF = 0;
+function aim(tilt, spin) {
+  T3.tilt = Math.max(TMIN, Math.min(TMAX, tilt)); T3.spin = Math.max(-SPIN, Math.min(SPIN, spin));
+  if (!easeF) easeF = requestAnimationFrame(ease3);
+}
+function ease3() {
+  const dt = T3.tilt - V3.tilt, ds = T3.spin - V3.spin;
+  if (Math.abs(dt) + Math.abs(ds) < .05) { V3.tilt = T3.tilt; V3.spin = T3.spin; view3(); easeF = 0; return; }
+  V3.tilt += dt * .2; V3.spin += ds * .2; view3(); easeF = requestAnimationFrame(ease3);
+}
+const lightHdr = (b, on) => { if (!b) return; const w = $('world'); const c = w.querySelector(`.cl[data-c="${b.dataset.j}"]`), r = w.querySelector(`.rn[data-r="${b.dataset.r}"]`); if (c) c.classList.toggle('on3', on); if (r) r.classList.toggle('on3', on); };
+function read3(b, e) {
+  const i = +b.dataset.i, k = b.dataset.k, R = ROWS.find(r => r.k === k), v = val3(k, i), ref = `${LETTER(+b.dataset.j + 1)}${b.dataset.r}`;
+  $('hnb').textContent = ref;
+  $('hfx').textContent = k === 'lead' ? `=${ref.replace(/\d+/, 5)}-${ref.replace(/\d+/, 4)}   'our math: ${f1(RAMP.ant[i])} - ${f1(RAMP.oai[i])}` : `${v.toFixed(3)}   'FRED RAMPAI${R.fred}, ${when(i)}`;
+  const tip = $('ctip'), box = $('hero').getBoundingClientRect();
+  tip.innerHTML = `<b>${when(i)}</b><div>${R.c ? `<i style="background:${C(R.c)}"></i>` : ''}${R.name} <b>${k === 'lead' ? (v > 0 ? '+' : '−') + f1(Math.abs(v)) + ' pts' : f1(v) + '%'}</b></div>`;
+  tip.hidden = false;
+  const tw = tip.offsetWidth, px = e.clientX - box.left, py = e.clientY - box.top;
+  tip.style.left = (px + 18 + tw > box.width ? px - 18 - tw : px + 18) + 'px';
+  tip.style.top = Math.max(70, py - 50) + 'px';
+}
+let touched = false, mT = 0, pick2 = null;
+function moment() {
+  if (touched || pickB) return;
+  const j = QI.findIndex(i => i >= XC), b = $('world').querySelector(`.bld[data-k="ant"][data-j="${j}"]`), b2 = $('world').querySelector(`.bld[data-k="oai"][data-j="${j}"]`);
+  if (!b) return;
+  pickB = b; b.classList.add('pick'); lightHdr(b, true);
+  if (b2) { pick2 = b2; b2.classList.add('pick'); lightHdr(b2, true); }
+  const r = b.querySelector('.t').getBoundingClientRect();
+  read3(b, {clientX: r.left + r.width / 2, clientY: r.top + r.height / 2});
+  const i = +b.dataset.i;
+  $('ctip').innerHTML = `<b>${when(i)}: the shares cross</b><div><i style="background:${C('ant')}"></i>Anthropic <b>${f1(RAMP.ant[i])}%</b></div><div><i style="background:${C('oai')}"></i>OpenAI <b>${f1(RAMP.oai[i])}%</b></div>`;
+}
+function gate() {
+  $('hero').hidden = false;
+  if (!built || PH !== small.matches) {
+    $('hero').classList.remove('up'); pickB = hovB = null; $('ctip').hidden = true; build3(); fit3();
+    requestAnimationFrame(() => requestAnimationFrame(() => $('hero').classList.add('up')));
+    clearTimeout(mT); if (!touched) mT = setTimeout(moment, matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 2300);
+  }
+  else fit3();
+}
+$('hsub').innerHTML = `Ramp AI Index, ${when(N - 1)}: <i style="background:${C('ant')}"></i>Anthropic <b>${f1(RAMP.ant[N - 1])}%</b>, <i style="background:${C('oai')}"></i>OpenAI <b>${f1(RAMP.oai[N - 1])}%</b> of US businesses on Ramp. The two shares crossed in ${when(XC)}.`;
+small.addEventListener ? small.addEventListener('change', gate) : small.addListener(gate);
+gate();
+new ResizeObserver(() => { if (built && !$('hero').hidden) fit3(); }).observe($('hero'));
+{
+  const st = $('stage'); let drag = null;
+  const unhov = () => { if (hovB) { hovB.classList.remove('hov'); if (hovB !== pickB) lightHdr(hovB, false); hovB = null; } };
+  st.addEventListener('pointerdown', e => { touched = true; if (pick2) { pick2.classList.remove('pick'); lightHdr(pick2, false); pick2 = null; } drag = {x: e.clientX, y: e.clientY, t: T3.tilt, s: T3.spin, moved: false, id: e.pointerId, mouse: e.pointerType === 'mouse'}; });
+  st.addEventListener('pointermove', e => {
+    if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 4) { drag.moved = true; st.classList.add('drag'); st.setPointerCapture(drag.id); $('ctip').hidden = true; unhov(); }
+      if (drag.moved) { aim(drag.mouse ? drag.t - dy * .18 : T3.tilt, drag.s - dx * .22); return; }
+    }
+    const bb = e.target.closest ? e.target.closest('.bld') : null;
+    if (bb !== hovB) { unhov(); hovB = bb; if (bb) { bb.classList.add('hov'); lightHdr(bb, true); } }
+    if (bb) read3(bb, e); else $('ctip').hidden = true;
+  });
+  st.addEventListener('pointerup', e => {
+    if (drag && !drag.moved) {
+      const bb = e.target.closest ? e.target.closest('.bld') : null;
+      if (pickB) { pickB.classList.remove('pick'); lightHdr(pickB, false); }
+      pickB = bb; if (bb) { bb.classList.add('pick'); lightHdr(bb, true); read3(bb, e); }
+    }
+    drag = null; st.classList.remove('drag');
+  });
+  st.addEventListener('pointercancel', () => { drag = null; st.classList.remove('drag'); });
+  st.addEventListener('pointerleave', () => { if (!drag) { $('ctip').hidden = true; unhov(); } });
+  st.addEventListener('keydown', e => {
+    const k = {ArrowLeft: [0, 7], ArrowRight: [0, -7], ArrowUp: [4, 0], ArrowDown: [-4, 0]}[e.key];
+    if (!k) return; e.preventDefault(); aim(T3.tilt + k[0], T3.spin + k[1]);
+  });
+  $('hreset').addEventListener('click', () => { const h = HOME(); aim(h.tilt, h.spin); });
+  st.addEventListener('dblclick', () => { const h = HOME(); aim(h.tilt, h.spin); });
+  $('hall').addEventListener('click', () => { FULL = !FULL; built = false; touched = true; $('hall').textContent = FULL ? 'Show fewer rows' : 'Show all rows'; $('hall').setAttribute('aria-pressed', String(FULL)); gate(); });
+  $('what').addEventListener('click', () => { const o = $('whatbox').hidden; $('whatbox').hidden = !o; $('what').setAttribute('aria-expanded', String(o)); });
+}
+
+$('tdata').innerHTML = `<thead><tr><th>Month</th>${SER.map(s => `<th>${s.name}</th>`).join('')}</tr></thead><tbody>` +
+  [...Array(N).keys()].reverse().map(i => `<tr><td>${when(i)}</td>${SER.map(s => `<td data-f="${RAMP[s.k][i].toFixed(3)}   'FRED RAMPAI${s.k === 'all' ? 'ALL' : s.k === 'ant' ? 'ANTHROPIC' : 'OPENAI'}">${f1(RAMP[s.k][i])}%</td>`).join('')}</tr>`).join('') + `</tbody>`;
+
+/* ---------- workbook behaviour: cell refs, formula bar, sheet tabs ---------- */
+const COLS = 'ABCDEFGH';
+const sheets = [...document.querySelectorAll('.ws')];
+function refOf(el) {
+  const ws = el.closest('.ws'), row = el.closest('.r');
+  const rows = ws ? [...ws.querySelectorAll(':scope > .r')] : [];
+  const rn = row ? rows.indexOf(row) + 1 : 1;
+  const td = el.closest('td'); let col = 'A';
+  if (td) col = COLS[Math.min(7, td.cellIndex + 1)];
+  else if (el.classList.contains('kpi')) col = COLS[[...el.parentNode.children].indexOf(el) + 1];
+  return `${ws ? ws.dataset.tab.replace(/\s/g, '') : 'Sheet'}!${col}${rn}`;
+}
+function setFx(ref, f) { $('nb').textContent = ref.split('!').pop(); $('nb').title = ref; $('fx').textContent = f; }
+let selEl = null;
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-f]'); if (!el) return;
+  if (selEl) { selEl.classList.remove('on'); const pr = selEl.closest('.r'); if (pr) pr.classList.remove('lit'); }
+  selEl = el; el.classList.add('on');
+  const row = el.closest('.r'); if (row) row.classList.add('lit');
+  setFx(refOf(el), el.dataset.f);
+});
+document.querySelectorAll('[data-f]').forEach(el => { el.tabIndex = 0; el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }); });
+
+document.querySelectorAll('.kpi .ref').forEach(el => el.textContent = refOf(el.parentNode).split('!')[1]);
+$('tabs').innerHTML = sheets.map(s => `<a href="#${s.id}">${s.dataset.tab}</a>`).join('');
+const tabs = [...$('tabs').children];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { const i = sheets.indexOf(en.target); tabs.forEach((t, j) => t.classList.toggle('act', i === j)); const t = tabs[i], bar = $('tabs'); if (t.offsetLeft < bar.scrollLeft || t.offsetLeft + t.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = t.offsetLeft - 8; }
+}), {rootMargin: '-45% 0px -50% 0px'});
+sheets.forEach(s => io.observe(s));
+
+}
+</script>
+<!-- visit-beacon:start -->
+<script>
+/* Counts a pageview via analytics/ (Cloudflare Worker). No cookies, no storage,
+   no IP retained; geography is resolved at Cloudflare's edge. Fails silently. */
+(function(){try{
+var w=innerWidth,d=w<640?"mobile":w<1024?"tablet":"desktop";
+if(navigator.userAgentData&&navigator.userAgentData.mobile&&d!=="mobile")d="mobile";
+var r="direct";
+if(document.referrer){try{var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)r=h;}catch(e){}}
+var p=JSON.stringify({s:(location.pathname.split("/").pop()||"").replace(/\.html$/,"")||"gallery",r:r,d:d});
+var u="https://claude-works-analytics.satejp10.workers.dev/hit";
+if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([p],{type:"text/plain"}));}
+else{fetch(u,{method:"POST",body:p,keepalive:true});}
+}catch(e){}})();
+</script>
+<!-- visit-beacon:end -->
+</body>
+</html>
