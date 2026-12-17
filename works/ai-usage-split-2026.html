@@ -214,7 +214,7 @@ footer a:hover{color:var(--sel)}
 .hfx{display:grid;grid-template-columns:56px 30px minmax(0,1fr);width:380px;background:#fff;border:1px solid var(--line);border-radius:8px;font:13px var(--num);overflow:hidden}
 .hfx>*{padding:9px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hfx .nb{font-weight:600;color:var(--sel);text-align:center;border-right:1px solid var(--line)}
-.hfx .fxl{color:var(--muted);font-style:italic;text-align:center;border-right:1px solid var(--line)}
+.hfx .fxl{padding-left:0;padding-right:0;color:var(--muted);font-style:italic;text-align:center;border-right:1px solid var(--line)}
 .pill{font:600 14px var(--cell);color:var(--ink);background:#fff;border:0;border-radius:99px;padding:10px 17px;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .pill.go{background:var(--sel);color:#fff}
 .whatis{box-shadow:none;border:1px solid var(--line);padding:7px 14px;font-size:13px}
@@ -565,7 +565,7 @@ fitChart($('trend'), drawTrend, bindTrend);
 /* ---------- landing 3D city (computers only): the Ramp sheet stood up ---------- */
 const small = matchMedia('(max-width: 640px)');
 /* quarterly columns ending Nov 2026; phones get the last six quarters so the roofs stay readable */
-let QI = [], PH = false, LW = 230, W3 = 0, FULL = false, NR = 5, D3 = 0, ROWS = [];
+let PTS = [], QI = [], PH = false, LW = 230, W3 = 0, FULL = false, NR = 5, D3 = 0, ROWS = [];
 const RN = 44, CW = 70, HH = 34, RH = 78, HMAX = 300;
 const HOME = () => PH ? {tilt: 50, spin: -12} : {tilt: 55, spin: -18};
 const LETTER = n => String.fromCharCode(65 + n);
@@ -610,7 +610,7 @@ function build3() {
   NR = ROWS.length + 3; D3 = HH + NR * RH;
   const leadR = ROWS.find(r => r.k === 'lead');
   Object.assign(V3, HOME()); Object.assign(T3, HOME());
-  const sheet = [], blds = [];
+  const sheet = [], blds = []; PTS = [[0, 0, 0], [W3, 0, 0], [0, D3, 0], [W3, D3, 0]];
   const colX = j => RN + LW + j * CW, rowY = r => HH + (r - 1) * RH;
   /* grid, headers, labels */
   sheet.push(`<div class="cl" style="left:0;width:${RN}px"></div><div class="cl" data-c="-1" style="left:${RN}px;width:${LW}px">A</div>`);
@@ -621,10 +621,9 @@ function build3() {
   const xj = QI.findIndex(i => i >= XC);
   sheet.push(`<div class="xc" style="left:${colX(xj)}px;top:${rowY(2)}px;width:${CW}px;height:${RH * (ROWS.length + 1)}px"></div>`);
   QI.forEach((i, j) => sheet.push(`<div class="mo" style="left:${colX(j)}px;top:${rowY(2)}px;width:${CW}px;height:${RH}px;background:transparent">${when(i, true)}</div>`));
-  sheet.push(`<div class="lab ttl" style="left:${RN}px;top:${rowY(1)}px;height:${RH}px">Who uses AI in 2026</div>`);
   sheet.push(`<div class="lab band" style="left:${RN}px;top:${rowY(2)}px;width:${LW}px;height:${RH}px">${PH ? 'Who pays, %' : 'Who pays, % of firms'}</div>`);
   ROWS.forEach(r => sheet.push(`<div class="lab${r.k === 'lead' ? ' bandg' : ''}" style="left:${RN}px;top:${rowY(r.row)}px;width:${LW}px;height:${RH}px">${r.c ? `<i style="background:${C(r.c)}"></i>` : ''}${PH && r.k === 'lead' ? 'Gap, pts' : r.k === 'lead' ? r.name + ', pts' : r.name}</div>`));
-  sheet.push(`<div class="big" style="left:${RN}px;top:${rowY(NR)}px;width:${W3 - RN}px;height:${RH}px"><small>${PH ? 'Ramp AI Index via FRED' : 'Ramp AI Index via FRED, Dec 9, 2026 · share of US businesses on Ramp paying each provider'}</small></div>`);
+  sheet.push(`<div class="big" style="left:${RN}px;top:${rowY(NR)}px;width:${W3 - RN}px;height:${RH}px">Who uses AI in 2026<small>${PH ? 'Ramp AI Index via FRED' : 'Ramp AI Index via FRED, Dec 9, 2026 · share of US businesses on Ramp paying each provider'}</small></div>`);
   for (let r = 1; r <= NR + 1; r++) sheet.push(`<div class="gh" style="top:${HH + (r - 1) * RH}px"></div>`);
   for (let j = 0; j <= QI.length; j++) sheet.push(`<div class="gv" style="left:${colX(j)}px"></div>`);
   sheet.push(`<div class="gv" style="left:${RN}px"></div>`);
@@ -634,8 +633,10 @@ function build3() {
     const v = val3(R.k, i), neg = v < 0, w = CW - 14, d = RH - 22, x = colX(j) + 7, y = rowY(R.row) + 11;
     const h = neg ? 1 : Math.max(3, v / 60 * HMAX), tile = Math.floor(rnd() * 3);
     const txt = R.k === 'lead' ? (v > 0 ? '+' : '−') + f1(Math.abs(v)) : f1(v), fs = Math.min(21, w * .4);
+    if (!neg) PTS.push([x, y, h + 8], [x + w, y, h + 8], [x, y + d, h + 8], [x + w, y + d, h + 8]);
     if (!neg && h > 6) {
       const L = h * .42, dx = L * .45, dy = L * .75;
+      PTS.push([x + w + dx, y + d + dy, 0]);
       sheet.push(`<div class="sh" style="left:${x}px;top:${y}px;width:${w + dx}px;height:${d + dy}px"><i style="clip-path:polygon(0 0,${w}px 0,${w + dx}px ${dy}px,${w + dx}px ${d + dy}px,${dx}px ${d + dy}px,0 ${d}px)"></i></div>`);
     }
     let unit = '';
@@ -658,10 +659,28 @@ function build3() {
   built = true;
 }
 const SPIN = 35, TMIN = 38, TMAX = 64, T3 = {tilt: 55, spin: -18};
+function proj3(H, s, L, T, sw, sh) {
+  /* screen outline of the city: the CSS transform below, then the stage's perspective (1500px, origin 50% 30%) */
+  const a = H.spin * Math.PI / 180, t = H.tilt * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(t), st = Math.sin(t), ox = sw / 2, oy = sh * .3;
+  const b = {x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9};
+  for (const [px, py, pz] of PTS) {
+    const x = px - W3 / 2, y = py - D3 / 2, xr = x * ca - y * sa, yr = x * sa + y * ca;
+    const k = 1500 / Math.max(150, 1500 - s * (yr * st + pz * ct)), u = ox + (L + s * xr - ox) * k, v = oy + (T + s * (yr * ct - pz * st) - oy) * k;
+    b.x0 = Math.min(b.x0, u); b.x1 = Math.max(b.x1, u); b.y0 = Math.min(b.y0, v); b.y1 = Math.max(b.y1, v);
+  }
+  return b;
+}
 function fit3() {
-  const st = $('stage'), sw = st.clientWidth || 1200, sh = st.clientHeight || 700, H = HOME(), a = Math.abs(H.spin * Math.PI / 180), t = H.tilt * Math.PI / 180;
-  const pw = W3 * Math.cos(a) + D3 * Math.sin(a), ph = (W3 * Math.sin(a) + D3 * Math.cos(a)) * Math.cos(t) + HMAX * .55 * Math.sin(t);
-  V3.s = Math.min(1.15, sw * (PH ? 1.04 : .96) / pw, sh * .92 / ph);
+  const st = $('stage'), sw = st.clientWidth || 1200, sh = st.clientHeight || 700, H = HOME(), m = PH ? 10 : 26;
+  const bar = $('hero').querySelector('.hbar'), br = bar && bar.getBoundingClientRect(), sr = st.getBoundingClientRect();
+  const x0 = m, x1 = sw - m, y0 = m, y1 = br && br.height ? Math.min(sh - m, br.top - sr.top - 14) : sh - (PH ? 70 : 84);
+  let L = sw / 2, T = sh / 2;
+  const place = s => { let b; for (let n = 0; n < 5; n++) { b = proj3(H, s, L, T, sw, sh); L += (x0 + x1 - b.x0 - b.x1) / 2; T += (y0 + y1 - b.y0 - b.y1) / 2; } return proj3(H, s, L, T, sw, sh); };
+  const fits = s => { const b = place(s); return b.x0 >= x0 - .5 && b.x1 <= x1 + .5 && b.y0 >= y0 - .5 && b.y1 <= y1 + .5; };
+  let lo = .1, hi = 1.15;
+  if (fits(hi)) lo = hi; else for (let n = 0; n < 22; n++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+  place(lo); V3.s = lo;
+  const w = $('world'); w.style.left = L + 'px'; w.style.top = T + 'px';
   view3();
 }
 const view3 = () => $('world').style.transform = `translate(-50%,-50%) scale3d(${V3.s},${V3.s},${V3.s}) rotateX(${V3.tilt}deg) rotateZ(${V3.spin}deg)`;
@@ -679,7 +698,7 @@ const lightHdr = (b, on) => { if (!b) return; const w = $('world'); const c = w.
 function read3(b, e) {
   const i = +b.dataset.i, k = b.dataset.k, R = ROWS.find(r => r.k === k), v = val3(k, i), ref = `${LETTER(+b.dataset.j + 1)}${b.dataset.r}`;
   $('hnb').textContent = ref;
-  $('hfx').textContent = k === 'lead' ? `=${ref.replace(/\d+/, 5)}-${ref.replace(/\d+/, 4)}   'our math: ${f1(RAMP.ant[i])} - ${f1(RAMP.oai[i])}` : `${v.toFixed(3)}   'FRED RAMPAI${R.fred}, ${when(i)}`;
+  $('hfx').textContent = k === 'lead' ? `=${ref.replace(/\d+/, 5)}-${ref.replace(/\d+/, 4)}   'our math: ${f1(RAMP.ant[i])} - ${f1(RAMP.oai[i])}` : `${f1(v)}%   '${R.name}, ${when(i)}`;
   const tip = $('ctip'), box = $('hero').getBoundingClientRect();
   tip.innerHTML = `<b>${when(i)}</b><div>${R.c ? `<i style="background:${C(R.c)}"></i>` : ''}${R.name} <b>${k === 'lead' ? (v > 0 ? '+' : '−') + f1(Math.abs(v)) + ' pts' : f1(v) + '%'}</b></div>`;
   tip.hidden = false;
