@@ -24,7 +24,7 @@ node .github/scripts/gen-thumbnails.mjs
 # rebuild only the gallery block — skips rendering, needs no Playwright
 SKIP_RENDER=1 node .github/scripts/gen-thumbnails.mjs
 
-# preview the profile mirror against a local clone of Satejp10/Satejp10
+# preview the profile's featured cards against a local clone of Satejp10/Satejp10
 # (writes to that clone; inspect with `git diff` there, don't commit blindly)
 node .github/scripts/sync-landing.mjs ../Satejp10/README.md
 ```
@@ -61,7 +61,7 @@ Not everything tracked here is a *work*. `llm_cheatsheet_website.jsx` sits at th
 **repo root** rather than in `works/`: it is a React component (it imports `react`
 and `lucide-react`), so it can't be served as a static page and is deliberately
 left out of the Works table. The generator ignores it, and it never reaches the
-gallery or the profile mirror. Promoting it means first rewriting it as a single
+gallery. Promoting it means first rewriting it as a single
 self-contained HTML file per the authoring conventions below, then moving it into
 `works/` and adding a table row.
 
@@ -80,9 +80,9 @@ unlisted.
 ## CI loop avoidance (read before touching the workflow)
 
 `.github/workflows/thumbnails.yml` runs the generator on push to `main`, but its
-`paths:` filter is deliberately limited to `works/**` and the
-generator/workflow files — **not** `README.md` or `assets/`. The bot commits its
-output (which touches exactly those two) with `[skip ci]`. Both mechanisms exist
+`paths:` filter is deliberately limited to `works/**`, `assets/profile-cards/**` and
+the script/workflow files — **not** `README.md` or `assets/thumbnails/`. The bot commits
+its output (which touches exactly those two) with `[skip ci]`. Both mechanisms exist
 to stop the bot's own commit from re-triggering the workflow; preserve them if
 you edit the trigger.
 
@@ -114,8 +114,8 @@ where the thumbnail is a **hand-captured** screenshot you commit (external works
 are never auto-rendered). Do **not** add them to `works/README.md`.
 Because such an addition only touches `README.md` + `assets/`, it does **not**
 match `thumbnails.yml`'s `paths:` filter, so the workflow won't auto-run —
-rebuild the gallery locally with `SKIP_RENDER=1 node .github/scripts/gen-thumbnails.mjs`
-and, to mirror to the profile, trigger the workflow manually.
+rebuild the gallery locally with `SKIP_RENDER=1 node .github/scripts/gen-thumbnails.mjs`.
+To feature it on the profile too, see "Profile cards" below.
 
 ## Analytics
 
@@ -150,17 +150,31 @@ Two things to keep in mind when editing:
 `analytics/**` is deliberately outside `thumbnails.yml`'s `paths:` filter, so
 editing the Worker never triggers a thumbnail rebuild.
 
-## Profile mirror
+## Profile cards
 
-The gallery is mirrored into the `Satejp10/Satejp10` profile README's
-`## Selected work` section by `.github/scripts/sync-landing.mjs`, run as the
-final steps of `thumbnails.yml`. It replaces only the block between the
-`<!-- SELECTED-WORK:START/END -->` markers in the profile README and rewrites
-thumbnail `src` paths to absolute `raw.githubusercontent.com` URLs. It is gated
-on the `LANDING_SYNC_TOKEN` secret (a fine-grained PAT with `Contents: write` on
-`Satejp10/Satejp10`); without it the sync steps skip and CI stays green. **Local
-works auto-sync on push to `main`; external works don't trigger the workflow, so
-run it manually to sync them.** Full write-up: [`docs/sync-log.md`](docs/sync-log.md).
+The `## Selected work` section of the `Satejp10/Satejp10` profile README shows a few
+featured cards, **not** the whole gallery. Everything about them is in
+`assets/profile-cards/`:
+
+- `cards.json` lists the cards in the order they appear: `id` (the picture's file name
+  without its extension), `alt` (title and line, for screen readers) and `link`.
+- One 1200×750 picture per card, with the title drawn inside it.
+
+`.github/scripts/sync-landing.mjs` runs as the final steps of `thumbnails.yml` and
+replaces only the block between the `<!-- SELECTED-WORK:START/END -->` markers in the
+profile README. Never hand-edit that block. A push to `main` that touches
+`assets/profile-cards/**` runs the workflow.
+
+- **Swap a still for an animation:** add `<id>.gif` or an animated `<id>.webp` beside the
+  `.png`. It wins over the still.
+- **Add a link:** a card with `"link": ""` shows but can't be clicked. Fill in the
+  address once the page is public.
+- **Feature another work:** add its picture and an entry. New gallery works do **not**
+  reach the profile by themselves.
+
+It is gated on the `LANDING_SYNC_TOKEN` secret (a fine-grained PAT with
+`Contents: write` on `Satejp10/Satejp10`); without it the sync steps skip and CI stays
+green. History: [`docs/sync-log.md`](docs/sync-log.md).
 
 ## Keeping this log current
 

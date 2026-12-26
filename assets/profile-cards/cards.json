@@ -1,0 +1,32 @@
+[
+  {
+    "id": "clawdvania",
+    "alt": "Clawdvania: a walk home at dusk, playable in your browser",
+    "link": "https://satejp10.github.io/Clawdvania/"
+  },
+  {
+    "id": "the-true-north",
+    "alt": "The True North: an unofficial fan map of Westeros",
+    "link": ""
+  },
+  {
+    "id": "kettle-island",
+    "alt": "Kettle Island: a snowy place to walk around in your browser",
+    "link": ""
+  },
+  {
+    "id": "who-uses-ai",
+    "alt": "Who uses AI in 2026: who pays for AI, and what it gets used for",
+    "link": "https://satejp10.github.io/claude-works/works/ai-usage-split-2026.html"
+  },
+  {
+    "id": "the-switch-matrix",
+    "alt": "The Switch Matrix: when one AI model finishes another's chat",
+    "link": "https://satejp10.github.io/claude-works/works/model-switching-drift.html"
+  },
+  {
+    "id": "gpt5-backlash",
+    "alt": "The GPT-5 backlash wasn't mostly about grief: a study of 9,908 Reddit posts",
+    "link": "https://satejp10.github.io/claude-works/works/gpt5-transition-reddit.html"
+  }
+]
