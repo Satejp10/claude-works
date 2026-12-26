@@ -1,10 +1,10 @@
 # claude-works → satejp10 profile mirror — setup & change log
 
-_Last updated: 2026-12-01 — the sync is **live**; setup in §3 is done, not pending.
+_Last updated: 2026-12-26 — the sync is **live**; setup in §3 is done, not pending.
+Since §18 the profile shows six featured cards, not a copy of the gallery.
 Analytics (§10) is committed but **not yet deployed** — it needs one `wrangler` run.
-The profile badges are hidden until it is (§11). There are now 14 files in `works/`
-and the hostname lives in 17 places (§17); `analytics/HANDOFF.md` is the checklist.
-The gallery lists 17 works: those 14 plus 3 hosted in their own repos (§13–§17)._
+The profile badges are hidden until it is (§11); `analytics/HANDOFF.md` is the checklist.
+The gallery lists 18 works: 15 in `works/` plus 3 hosted in their own repos._
 
 ---
 
@@ -16,7 +16,7 @@ is always current — you never need to paste more than this one block.
 
 ````text
 CONTEXT: Satej's claude-works repo (github.com/Satejp10/claude-works).
-Current as of 2026-12-01.
+Current as of 2026-12-26.
 
 WHAT IT IS
 A publishing space for visual work made with Claude — infographics, dashboards,
@@ -27,14 +27,19 @@ satejp10.github.io/claude-works/. No build, no tests, no linter.
 HOW IT'S WIRED
 - The Works table in README.md is the single source of truth.
 - A GitHub Action renders a thumbnail for each work and rebuilds the gallery.
-- The gallery is then mirrored automatically into the Satejp10/Satejp10 profile
-  README's "Selected work" section. Both are generated — never hand-edit them.
+- The Satejp10/Satejp10 profile README's "Selected work" section shows six featured
+  cards, not the whole gallery. They come from assets/profile-cards/ here: cards.json
+  (order, alt text, link) plus one picture each. The same Action writes them into the
+  profile. Both blocks are generated — never hand-edit them.
+- To swap a card's still for an animation, add <id>.gif beside its .png. To make a
+  card clickable, fill in its link in cards.json. New works don't reach the profile
+  by themselves.
 - analytics/ holds a Cloudflare Worker + D1 that counts visits to the Pages site
   and renders the numbers back onto the profile README as SVG.
 - A Claude Code hook (.claude/hooks/check-works-conventions.mjs) warns, report-
   only, when an edited works/ page lacks og: preview tags or the visit beacon.
 
-STATUS: the mirror is live — last verified 2026-09-12, right after its access
+STATUS: the profile sync is live — last verified 2026-09-12, right after its access
 token (the LANDING_SYNC_TOKEN Actions secret) expired and was renewed. Analytics
 is committed but NOT DEPLOYED — it needs one wrangler run against Satej's
 Cloudflare account. The two profile badges are commented out until then, so
@@ -51,7 +56,7 @@ to works/README.md, and copy the visit-beacon block in before </body>.
 THREE GOTCHAS
 1. Adding an EXTERNAL work (one hosted in its own repo, listed via a hand-made
    thumbnail) does NOT trigger the workflow, because it only touches README.md and
-   assets/. It has to be triggered manually.
+   assets/thumbnails/. Rebuild the gallery with SKIP_RENDER=1 before committing.
 2. GitHub Pages does not redirect renamed paths. Renaming a folder breaks every
    live URL pointing at the old one. This already happened once: works/ used to be
    called claude-design-works/, which broke 7 links on the profile before the
@@ -61,7 +66,7 @@ THREE GOTCHAS
    and a github-camo user-agent. Demographics are collected on the Pages site,
    where real JS runs, and only displayed on the profile.
 
-CURRENT CONTENTS: 17 works — 14 local, plus 3 hosted in their own repos
+CURRENT CONTENTS: 18 works — 15 local, plus 3 hosted in their own repos
 (EDGE, Plot Light Study, Clawdvania).
 ````
 
@@ -526,3 +531,29 @@ The deploy remains the one open task and needs Satej's Cloudflare account.
   November 2026. Prices are nominal and as reported; most deals never had one disclosed.
   A companion version in the original's dark style is a private claude.ai artifact and
   is not in the gallery.
+
+---
+
+## 18. Six featured cards on the profile instead of the whole gallery — 2026-12-26
+
+- **Why.** The profile copied all 18 works, which made it crowded. Satej picked six cards
+  from a mock-up: Clawdvania, The True North (the Westeros map), Kettle Island (the snow
+  scene), Who uses AI in 2026, The Switch Matrix and The GPT-5 backlash.
+- **What changed.** `sync-landing.mjs` no longer copies the gallery block. It builds the
+  "Selected work" block from `assets/profile-cards/cards.json` and the pictures beside it.
+  The gallery in this repo and on Pages is unchanged and still lists every work. This
+  replaces the "copied verbatim" design in §1 and the external-work note in §5.
+- **Trigger.** `thumbnails.yml` also runs on `assets/profile-cards/**` and on
+  `sync-landing.mjs`. The bot commits only `README.md` and `assets/thumbnails/`, so this
+  can't start a loop.
+- **Pictures.** `<id>.gif` wins over `<id>.png`, so a GIF can be dropped in without
+  touching anything else.
+- **Cards without a page.** The True North and Kettle Island have no public page yet, so
+  their `link` is empty and the card is wrapped in `<picture>`. GitHub would otherwise
+  turn the picture into a link to the image file.
+- **Layout.** One centred paragraph of 400px pictures, not a table: two across on a
+  computer, full width one below the other on a phone.
+- **Counts.** `works/` holds 15 files since "Who uses AI in 2026" (2026-12-17), so the
+  copy-block now reads 18 works: 15 local plus 3 external.
+- **Delivered by pull request** on branch `claude/profile-featured-cards`. The profile
+  changes when it is merged to `main`.

@@ -1,15 +1,18 @@
 name: Generate work thumbnails
 
 # Renders each work under works/ to a thumbnail and rebuilds the
-# README gallery. Triggers only on changes to the works themselves (or the
-# generator), never on README/asset changes — so the bot's own commit, which
-# touches README.md + assets/thumbnails/, cannot retrigger this workflow.
+# README gallery, then writes the featured cards into the profile README.
+# Triggers only on changes to the works, the featured cards or the scripts,
+# never on README.md or assets/thumbnails/ — so the bot's own commit, which
+# touches only those two, cannot retrigger this workflow.
 on:
   push:
     branches: [main]
     paths:
       - 'works/**'
+      - 'assets/profile-cards/**'
       - '.github/scripts/gen-thumbnails.mjs'
+      - '.github/scripts/sync-landing.mjs'
       - '.github/workflows/thumbnails.yml'
   workflow_dispatch:
 
@@ -50,7 +53,7 @@ jobs:
             git push
           fi
 
-      # Mirror the freshly-rebuilt gallery into the landing profile's
+      # Write the featured cards (assets/profile-cards/) into the landing profile's
       # "Selected work" section. Cross-repo write needs a PAT (the default
       # GITHUB_TOKEN can't push to another repo), so the whole thing no-ops
       # until LANDING_SYNC_TOKEN is configured — see .github/scripts/sync-landing.mjs.
@@ -74,7 +77,7 @@ jobs:
           token: ${{ secrets.LANDING_SYNC_TOKEN }}
           path: _landing
 
-      - name: Mirror gallery into landing profile
+      - name: Write featured cards into landing profile
         if: steps.landing.outputs.enabled == 'true'
         run: |
           node .github/scripts/sync-landing.mjs _landing/README.md
@@ -85,6 +88,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Profile Selected work already up to date."
           else
-            git commit -m "chore: mirror Selected work from claude-works gallery"
+            git commit -m "chore: update Selected work cards from claude-works"
             git push
           fi

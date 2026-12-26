@@ -62,8 +62,8 @@ _Thumbnails above are generated automatically from the works below — see [Addi
      assets/, it does NOT match thumbnails.yml's paths filter, so the workflow will
      not auto-run — rebuild the gallery locally with
        SKIP_RENDER=1 node .github/scripts/gen-thumbnails.mjs
-     (and, to mirror to the satejp10 profile, trigger the workflow manually so the
-     sync-landing.mjs step runs). External entries currently in the gallery:
+     (the satejp10 profile shows only the cards in assets/profile-cards/, so a new
+     row does not reach it by itself). External entries currently in the gallery:
        - EDGE — Browser Recreation  →  https://github.com/Satejp10/EDGE
        - Plot Light Study           →  https://github.com/Satejp10/Sun-light-shadow-plot
        - Clawdvania                 →  https://github.com/Satejp10/Clawdvania
