@@ -31,7 +31,7 @@ HOW IT'S WIRED
   cards, not the whole gallery. They come from assets/profile-cards/ here: cards.json
   (order, alt text, link) plus one picture each. The same Action writes them into the
   profile. Both blocks are generated — never hand-edit them.
-- To swap a card's still for an animation, add <id>.gif beside its .png. To make a
+- To swap a card's still for an animation, add <id>.gif or <id>.webp beside its .png. To make a
   card clickable, fill in its link in cards.json. New works don't reach the profile
   by themselves.
 - analytics/ holds a Cloudflare Worker + D1 that counts visits to the Pages site
@@ -546,8 +546,8 @@ The deploy remains the one open task and needs Satej's Cloudflare account.
 - **Trigger.** `thumbnails.yml` also runs on `assets/profile-cards/**` and on
   `sync-landing.mjs`. The bot commits only `README.md` and `assets/thumbnails/`, so this
   can't start a loop.
-- **Pictures.** `<id>.gif` wins over `<id>.png`, so a GIF can be dropped in without
-  touching anything else.
+- **Pictures.** `<id>.gif` or `<id>.webp` wins over `<id>.png`, so an animation can be
+  dropped in without touching anything else.
 - **Cards without a page.** The True North and Kettle Island have no public page yet, so
   their `link` is empty and the card is wrapped in `<picture>`. GitHub would otherwise
   turn the picture into a link to the image file.

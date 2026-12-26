@@ -165,7 +165,8 @@ replaces only the block between the `<!-- SELECTED-WORK:START/END -->` markers i
 profile README. Never hand-edit that block. A push to `main` that touches
 `assets/profile-cards/**` runs the workflow.
 
-- **Swap a still for an animation:** add `<id>.gif` beside the `.png`. The GIF wins.
+- **Swap a still for an animation:** add `<id>.gif` or an animated `<id>.webp` beside the
+  `.png`. It wins over the still.
 - **Add a link:** a card with `"link": ""` shows but can't be clicked. Fill in the
   address once the page is public.
 - **Feature another work:** add its picture and an entry. New gallery works do **not**

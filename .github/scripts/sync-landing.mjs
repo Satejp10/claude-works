@@ -6,8 +6,8 @@
 // that order. The full gallery stays in this repo's README and on the Pages site.
 // Each card is { id, alt, link }:
 //   id    file name of its picture in assets/profile-cards/, without the extension.
-//         A .gif wins over a .png of the same name, so dropping in <id>.gif is all
-//         it takes to swap a still for an animation.
+//         A .gif or .webp wins over a .png of the same name, so dropping one in is
+//         all it takes to swap a still for an animation.
 //   alt   the card's title and line; the title is only drawn inside the picture,
 //         so this is what screen readers get.
 //   link  the live page. Leave it "" until the page is public: the card then
