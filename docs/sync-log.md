@@ -551,6 +551,8 @@ The deploy remains the one open task and needs Satej's Cloudflare account.
 - **Cards without a page.** The True North and Kettle Island have no public page yet, so
   their `link` is empty and the card is wrapped in `<picture>`. GitHub would otherwise
   turn the picture into a link to the image file.
+  _Update 2026-12-27: Kettle Island now has a page of its own, from the `kettle-island`
+  repo, and its card links there. The True North is still without one._
 - **Layout.** One centred paragraph of 400px pictures, not a table: two across on a
   computer, full width one below the other on a phone.
 - **Counts.** `works/` holds 15 files since "Who uses AI in 2026" (2026-12-17), so the
